@@ -1,4 +1,4 @@
-"""Two-Stage Hybrid Retrieval: BM25Okapi (lexical) + Multilingual Transformer Dense Embeddings + RRF."""
+"""Two-Stage Hybrid Retrieval: BM25Okapi (lexical) + Dense Semantic Embeddings (Transformer or Cloud Subword Cosine) + RRF."""
 
 from __future__ import annotations
 
@@ -7,9 +7,15 @@ from typing import Dict, List, Optional
 
 import numpy as np
 from rank_bm25 import BM25Okapi
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.pipeline import FeatureUnion
+from sklearn.preprocessing import normalize
 
 from .corpus import EvidenceChunk, KnowledgeBase
 from .preprocessing import content_keywords, tokenize_bm25
+
+
+CLOUD_LIGHTWEIGHT_EMBEDDER = "char-word-cosine"
 
 
 @dataclass
@@ -24,7 +30,7 @@ class RetrievedEvidence:
 
 
 class HybridRetriever:
-    """Retrieves ranked evidence passages via BM25, Dense Semantic Embeddings, or Hybrid RRF."""
+    """Retrieves ranked evidence passages via BM25, Dense/Subword Embeddings, or Hybrid RRF."""
 
     def __init__(
         self,
@@ -41,31 +47,52 @@ class HybridRetriever:
         self.dense_weight = dense_weight
 
         self._embedder = None
+        self._tfidf_union: Optional[FeatureUnion] = None
+        self._tfidf_matrix = None
         self._bm25: Optional[BM25Okapi] = None
         self._chunk_embeddings: Optional[np.ndarray] = None
         self._chunk_keywords: List[set[str]] = []
+        self.use_lightweight = embedding_model_name == CLOUD_LIGHTWEIGHT_EMBEDDER
         self.rebuild_index()
 
     def _ensure_embedder(self):
+        if self.use_lightweight:
+            return None
         if self._embedder is None:
-            from sentence_transformers import SentenceTransformer
+            try:
+                from sentence_transformers import SentenceTransformer
 
-            self._embedder = SentenceTransformer(self.embedding_model_name)
+                self._embedder = SentenceTransformer(self.embedding_model_name)
+            except ImportError:
+                self.use_lightweight = True
+                return None
         return self._embedder
 
     def rebuild_index(self) -> None:
-        """Build BM25 lexical index and Dense semantic embedding matrix over current KB chunks."""
+        """Build BM25 lexical index and Dense/Subword semantic matrix over current KB chunks."""
         texts = [f"{c.doc_title}. {c.section}. {c.text}" for c in self.kb.chunks]
         tokenized_corpus = [tokenize_bm25(t) for t in texts]
         self._bm25 = BM25Okapi(tokenized_corpus) if tokenized_corpus else None
         self._chunk_keywords = [content_keywords(t) for t in texts]
 
-        if texts:
-            embedder = self._ensure_embedder()
+        if not texts:
+            self._chunk_embeddings = None
+            self._tfidf_matrix = None
+            return
+
+        embedder = self._ensure_embedder()
+        if self.use_lightweight or embedder is None:
+            self._tfidf_union = FeatureUnion(
+                [
+                    ("word", TfidfVectorizer(ngram_range=(1, 2), sublinear_tf=True)),
+                    ("char", TfidfVectorizer(analyzer="char_wb", ngram_range=(3, 5), sublinear_tf=True)),
+                ]
+            )
+            self._tfidf_matrix = normalize(self._tfidf_union.fit_transform(texts))
+            self._chunk_embeddings = None
+        else:
             embs = embedder.encode(texts, normalize_embeddings=True, show_progress_bar=False)
             self._chunk_embeddings = np.asarray(embs, dtype=np.float32)
-        else:
-            self._chunk_embeddings = None
 
     def retrieve(
         self,
@@ -86,22 +113,27 @@ class HybridRetriever:
         else:
             bm25_raw = np.zeros(n, dtype=np.float32)
 
-        # Stage 2: Dense semantic cosine similarity
-        embedder = self._ensure_embedder()
-        q_emb = np.asarray(
-            embedder.encode([query], normalize_embeddings=True, show_progress_bar=False)[0],
-            dtype=np.float32,
-        )
-        dense_raw = self._chunk_embeddings @ q_emb if self._chunk_embeddings is not None else np.zeros(n)
+        # Stage 2: Dense semantic cosine similarity (Transformer or Cloud Subword Cosine)
+        if self.use_lightweight or self._chunk_embeddings is None:
+            if self._tfidf_union is not None and self._tfidf_matrix is not None:
+                q_vec = normalize(self._tfidf_union.transform([query]))
+                dense_raw = (self._tfidf_matrix @ q_vec.T).toarray().ravel().astype(np.float32)
+            else:
+                dense_raw = np.zeros(n, dtype=np.float32)
+        else:
+            embedder = self._ensure_embedder()
+            q_emb = np.asarray(
+                embedder.encode([query], normalize_embeddings=True, show_progress_bar=False)[0],
+                dtype=np.float32,
+            )
+            dense_raw = self._chunk_embeddings @ q_emb
 
-        # Convert scores to 1-based ranks for Reciprocal Rank Fusion (RRF)
         bm25_order = np.argsort(-bm25_raw)
         dense_order = np.argsort(-dense_raw)
 
         bm25_ranks: Dict[int, int] = {int(idx): r + 1 for r, idx in enumerate(bm25_order)}
         dense_ranks: Dict[int, int] = {int(idx): r + 1 for r, idx in enumerate(dense_order)}
 
-        # Compute fused scores
         fused_scores = np.zeros(n, dtype=np.float32)
         for i in range(n):
             if mode == "bm25":
@@ -110,7 +142,7 @@ class HybridRetriever:
                 fused_scores[i] = float(dense_raw[i])
             else:
                 rrf_b = self.bm25_weight / (self.rrf_k + bm25_ranks[i]) if bm25_raw[i] > 0 else 0.0
-                rrf_d = self.dense_weight / (self.rrf_k + dense_ranks[i])
+                rrf_d = self.dense_weight / (self.rrf_k + dense_ranks[i]) if dense_raw[i] > 0 else 0.0
                 fused_scores[i] = rrf_b + rrf_d
 
         final_order = np.argsort(-fused_scores)[: min(top_k, n)]

@@ -196,23 +196,24 @@ class FactAuditAgent:
         # STEP 4: Grounding Sufficiency Gate (Anti-Hallucination Check BEFORE/ALONGSIDE NLI)
         max_dense = max(ev.dense_score for ev in evidences)
         max_overlap = max(ev.lexical_overlap for ev in evidences)
-        if max_dense < self.config.min_dense_similarity and max_overlap < self.config.min_lexical_overlap_fallback:
+        dense_gate = 0.14 if getattr(self.retriever, "use_lightweight", False) else self.config.min_dense_similarity
+        if max_dense < dense_gate and max_overlap < self.config.min_lexical_overlap_fallback:
             trace.append(
                 AgentTraceStep(
                     "4. Grounding Gate",
                     "ABSTAIN",
-                    f"Relevansi bukti terlalu rendah (max_dense={max_dense:.3f} < {self.config.min_dense_similarity}, overlap={max_overlap:.2f}). Menahan keputusan agar bebas halusinasi.",
+                    f"Relevansi bukti terlalu rendah (max_sim={max_dense:.3f} < {dense_gate}, overlap={max_overlap:.2f}). Menahan keputusan agar bebas halusinasi.",
                 )
             )
             latency = (time.perf_counter() - t0) * 1000.0
             return ClaimAuditResult(
                 claim=claim,
                 verdict="NOT ENOUGH INFORMATION",
-                confidence=round(1.0 - max_dense, 4),
+                confidence=round(max(0.55, 1.0 - max_dense), 4),
                 probabilities={"SUPPORTED": 0.05, "REFUTED": 0.05, "NOT ENOUGH INFORMATION": 0.90},
                 rationale=(
                     "Tidak ditemukan dokumen rujukan yang cukup relevan di korpus penelitian/pengabdian "
-                    f"(skor kemiripan semantik tertinggi {max_dense:.2f}). Agen memilih abstain untuk mencegah halusinasi."
+                    f"(skor kemiripan tertinggi {max_dense:.2f}). Agen memilih abstain untuk mencegah halusinasi."
                 ),
                 primary_citation="Tidak ada bukti relevan pada korpus aktif.",
                 evidences=evidences,
@@ -224,8 +225,7 @@ class FactAuditAgent:
         # STEP 5: Pre-Trained Transformer NLI Verification across top retrieved evidence
         scored_candidates: List[tuple[RetrievedEvidence, NLIVerdict]] = []
         for ev in evidences[: min(3, len(evidences))]:
-            # Only verify against sufficiently relevant candidates
-            if ev.rank == 1 or ev.dense_score >= self.config.min_dense_similarity:
+            if ev.rank == 1 or ev.dense_score >= dense_gate:
                 v = self.verifier.verify(evidence=ev.chunk.text, claim=claim)
                 scored_candidates.append((ev, v))
 
@@ -235,7 +235,7 @@ class FactAuditAgent:
             chosen_verdict.label == "NOT ENOUGH INFORMATION"
             and len(evidences) >= 2
             and evidences[0].chunk.doc_id == evidences[1].chunk.doc_id
-            and evidences[1].dense_score >= self.config.min_dense_similarity
+            and evidences[1].dense_score >= dense_gate
         ):
             combined_evidence = f"{evidences[0].chunk.text} {evidences[1].chunk.text}"
             multi_v = self.verifier.verify(evidence=combined_evidence, claim=claim)
@@ -247,7 +247,7 @@ class FactAuditAgent:
                 if (
                     alt_v.label in ("SUPPORTED", "REFUTED")
                     and alt_v.confidence >= 0.55
-                    and alt_ev.dense_score >= max(self.config.min_dense_similarity, best_ev.dense_score - 0.12)
+                    and alt_ev.dense_score >= max(dense_gate, best_ev.dense_score - 0.12)
                 ):
                     chosen_ev, chosen_verdict = alt_ev, alt_v
                     break

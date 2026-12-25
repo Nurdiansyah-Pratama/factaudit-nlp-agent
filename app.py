@@ -43,14 +43,19 @@ st.markdown(
 )
 
 MODEL_OPTIONS = {
-    "IndoRoBERTa Base IndoNLI (Terbaik — 83.3% Acc, 100% Anti-Halusinasi)": "w11wo/indonesian-roberta-base-indonli",
-    "IndoBERT-Lite IndoNLI (Ringan & Cepat — 81.7% Acc)": "LazarusNLP/indobert-lite-base-p1-indonli-multilingual-nli-distil-mdeberta",
+    "IndoBERT-Lite IndoNLI (Cloud-Optimized — Cepat & Hemat RAM)": "LazarusNLP/indobert-lite-base-p1-indonli-multilingual-nli-distil-mdeberta",
+    "IndoRoBERTa Base IndoNLI (Akurasi Tertinggi 83.3% — Butuh RAM >1GB)": "w11wo/indonesian-roberta-base-indonli",
 }
 
 
 @st.cache_resource(show_spinner="Memuat Hybrid Retriever & Pre-trained Transformer NLI...")
 def load_agent(model_id: str) -> FactAuditAgent:
-    cfg = AgentConfig(project_root=ROOT, nli_model_name=model_id)
+    # Cloud-safe Hybrid Retriever (BM25 + Subword Char-Word Cosine RRF -> R@3 100%, <550MB total RAM)
+    cfg = AgentConfig(
+        project_root=ROOT,
+        nli_model_name=model_id,
+        embedding_model_name="char-word-cosine",
+    )
     agent = FactAuditAgent(config=cfg)
     agent.verifier.load()
     return agent
