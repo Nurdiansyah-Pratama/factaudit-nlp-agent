@@ -179,11 +179,19 @@ def wait_for_streamlit(timeout_sec: int = 45) -> None:
 
 
 def smooth_scroll(page: Page, target_y: int, steps: int = 24, delay: float = 0.04) -> None:
-    """Smoothly scroll Streamlit's main scroll container so video looks cinematic and readable."""
+    """Smoothly scroll whichever container actually scrolls in Streamlit."""
     current_y = page.evaluate(
         """() => {
-            const el = document.querySelector('[data-testid="stAppViewContainer"]') || document.documentElement;
-            return el.scrollTop || window.scrollY || 0;
+            const cands = [
+                document.querySelector('[data-testid="stMain"]'),
+                document.querySelector('[data-testid="stAppViewContainer"]'),
+                document.querySelector('section.main'),
+                document.documentElement
+            ].filter(Boolean);
+            for (const el of cands) {
+                if (el.scrollHeight > el.clientHeight + 20) return el.scrollTop || 0;
+            }
+            return window.scrollY || 0;
         }"""
     )
     for i in range(1, steps + 1):
@@ -191,8 +199,15 @@ def smooth_scroll(page: Page, target_y: int, steps: int = 24, delay: float = 0.0
         y = int(current_y + (target_y - current_y) * p)
         page.evaluate(
             """(y) => {
-                const el = document.querySelector('[data-testid="stAppViewContainer"]');
-                if (el) el.scrollTo(0, y);
+                const cands = [
+                    document.querySelector('[data-testid="stMain"]'),
+                    document.querySelector('[data-testid="stAppViewContainer"]'),
+                    document.querySelector('section.main'),
+                    document.documentElement
+                ].filter(Boolean);
+                for (const el of cands) {
+                    if (el.scrollHeight > el.clientHeight + 20) el.scrollTo(0, y);
+                }
                 window.scrollTo(0, y);
             }""",
             y,
@@ -204,8 +219,18 @@ def get_max_scroll(page: Page) -> int:
     return int(
         page.evaluate(
             """() => {
-                const el = document.querySelector('[data-testid="stAppViewContainer"]') || document.documentElement;
-                return Math.max(0, (el.scrollHeight || 0) - (el.clientHeight || 720));
+                const cands = [
+                    document.querySelector('[data-testid="stMain"]'),
+                    document.querySelector('[data-testid="stAppViewContainer"]'),
+                    document.querySelector('section.main'),
+                    document.documentElement
+                ].filter(Boolean);
+                let best = 0;
+                for (const el of cands) {
+                    const m = (el.scrollHeight || 0) - (el.clientHeight || 720);
+                    if (m > best) best = m;
+                }
+                return Math.max(0, best);
             }"""
         )
     )
@@ -259,11 +284,10 @@ def glide_and_click(page: Page, locator, pause_before: float = 0.45, pause_after
 
 
 def select_preset(page: Page, option_substring: str) -> None:
-    # Target the preset selectbox in main area (not sidebar)
-    sb = page.locator('[data-testid="stMain"] [data-testid="stSelectbox"] [data-baseweb="select"]').first
-    glide_and_click(page, sb, pause_before=0.35, pause_after=0.6)
-    opt = page.locator('[role="option"]').filter(has_text=option_substring).first
-    glide_and_click(page, opt, pause_before=0.35, pause_after=0.9)
+    sb = page.get_by_role("combobox", name="Contoh Skenario Demo:")
+    glide_and_click(page, sb, pause_before=0.35, pause_after=0.65)
+    opt = page.get_by_role("option").filter(has_text=option_substring).first
+    glide_and_click(page, opt, pause_before=0.35, pause_after=0.95)
 
 
 def wait_streamlit_idle(page: Page, max_wait: float = 25.0) -> None:
@@ -289,6 +313,10 @@ def record_streamlit_walkthrough(raw_video_dir: Path) -> Path:
         warm_page.goto(APP_URL, wait_until="networkidle")
         warm_page.wait_for_selector(".hero-banner", timeout=60000)
         wait_streamlit_idle(warm_page, max_wait=45.0)
+        # Warmup: also warm up IndoRoBERTa for crisp 100% accurate live demo!
+        warm_page.get_by_role("combobox", name="Model Pre-trained NLI").click()
+        warm_page.get_by_role("option").filter(has_text="IndoRoBERTa").first.click()
+        wait_streamlit_idle(warm_page, max_wait=45.0)
         # Warm up Tab 3 WordPiece & Tab 4 DL Chatbot silently
         warm_page.get_by_role("tab", name="🧩 WordPiece & NLI Inspector").click()
         warm_page.get_by_role("button", name="🔬 Inspeksi WordPiece & Jalankan Verifikasi NLI").click()
@@ -310,7 +338,14 @@ def record_streamlit_walkthrough(raw_video_dir: Path) -> Path:
         page.goto(APP_URL, wait_until="networkidle")
         page.wait_for_selector(".hero-banner", timeout=30000)
         wait_streamlit_idle(page)
-        time.sleep(3.0)  # Let entrance animation shine!
+        time.sleep(2.5)  # Let entrance animation shine!
+
+        # Select primary best model (IndoRoBERTa Base IndoNLI) in sidebar for live demo
+        sb_model = page.get_by_role("combobox", name="Model Pre-trained NLI")
+        glide_and_click(page, sb_model, pause_before=0.3, pause_after=0.5)
+        glide_and_click(page, page.get_by_role("option").filter(has_text="IndoRoBERTa").first, pause_before=0.3, pause_after=0.6)
+        wait_streamlit_idle(page)
+        time.sleep(1.5)
 
         # ==================== TAB 1: AUDIT KLAIM & PARAGRAF ====================
         print("[Record] Tab 1: Audit Paragraf Campuran...")
@@ -415,22 +450,22 @@ def record_streamlit_walkthrough(raw_video_dir: Path) -> Path:
         glide_and_click(page, page.get_by_role("tab", name="💬 Chatbot DL (TS Part 2)"), pause_before=0.35, pause_after=1.8)
 
         chat_in = page.get_by_label("Tanyakan seputar FactAudit, cek hoaks, atau istilah NLI:")
-        chat_btn = page.get_by_role("button", name="Kirim ke Chatbot DL")
+        chat_btn = page.get_by_role("button", name="💬 Kirim ke Chatbot DL")
 
         glide_and_click(page, chat_in, pause_before=0.3, pause_after=0.3)
-        chat_in.type("gmn cara cek hoax yg nyebar di grup?", delay=38)
-        time.sleep(0.6)
-        glide_and_click(page, chat_btn, pause_before=0.35, pause_after=0.5)
+        chat_in.type("gmn cara cek hoax yg nyebar di grup?", delay=35)
+        time.sleep(0.5)
+        glide_and_click(page, chat_btn, pause_before=0.35, pause_after=0.6)
         wait_streamlit_idle(page)
-        time.sleep(3.8)  # Show fact_check intent + Attention tokens!
+        time.sleep(4.0)  # Show green Intent: fact_check + Top Attention Tokens clearly!
 
         glide_and_click(page, chat_in, pause_before=0.3, pause_after=0.3)
         chat_in.fill("")
-        chat_in.type("Tolong buatkan resep rendang daging sapi padang", delay=32)
-        time.sleep(0.6)
-        glide_and_click(page, chat_btn, pause_before=0.35, pause_after=0.5)
+        chat_in.type("Tolong buatkan resep rendang daging sapi padang", delay=30)
+        time.sleep(0.5)
+        glide_and_click(page, chat_btn, pause_before=0.35, pause_after=0.6)
         wait_streamlit_idle(page)
-        time.sleep(3.8)  # Show Out-of-Scope Fallback protection!
+        time.sleep(4.0)  # Show yellow Out-of-Scope Fallback clearly!
 
         # ==================== TAB 5: EVALUASI & ERROR ANALYSIS ====================
         print("[Record] Tab 5: Dashboard Evaluasi & Error Analysis (CPMK0503)...")
@@ -513,29 +548,31 @@ def main() -> None:
     if raw_dir.exists():
         shutil.rmtree(raw_dir)
 
-    print("[1/4] Merender animasi Intro & Outro HD (1280x720 @ 30fps)...")
-    render_animated_card(
-        intro_mp4,
-        duration_sec=4.5,
-        badge_text="LIVE DEMO PRODUK  •  UAS NLP 2026 (CPMK0503)",
-        title_text="FactAudit Agent",
-        subtitle_line1="Autonomous Hybrid RAG & Pre-Trained IndoNLI Claim Verification Agent",
-        subtitle_line2="Audit Klaim  •  Upload PDF/TXT  •  WordPiece Inspector  •  Chatbot DL  •  Evaluasi",
-        footer_text="Nurdiansyah Pratama (Kelas NLP B — Bidang Penelitian & Pengabdian)  |  UIN SGD Bandung",
-    )
-    render_animated_card(
-        outro_mp4,
-        duration_sec=3.5,
-        badge_text="END-TO-END LIVE DEMO SELESAI",
-        title_text="FactAudit Agent",
-        subtitle_line1="Accuracy 83.3%  •  Macro-F1 83.1%  •  Anti-Hallucination 100%",
-        subtitle_line2="Kode Sumber, 3 Colab Notebooks, & Aplikasi Streamlit Tersedia di GitHub",
-        footer_text="github.com/Nurdiansyah-Pratama/factaudit-nlp-agent  |  Terima Kasih",
-    )
+    if not intro_mp4.exists() or not outro_mp4.exists():
+        print("[1/4] Merender animasi Intro & Outro HD (1280x720 @ 30fps)...")
+        render_animated_card(
+            intro_mp4,
+            duration_sec=4.5,
+            badge_text="LIVE DEMO PRODUK  •  UAS NLP 2026 (CPMK0503)",
+            title_text="FactAudit Agent",
+            subtitle_line1="Autonomous Hybrid RAG & Pre-Trained IndoNLI Claim Verification Agent",
+            subtitle_line2="Audit Klaim  •  Upload PDF/TXT  •  WordPiece Inspector  •  Chatbot DL  •  Evaluasi",
+            footer_text="Nurdiansyah Pratama (Kelas NLP B — Bidang Penelitian & Pengabdian)  |  UIN SGD Bandung",
+        )
+        render_animated_card(
+            outro_mp4,
+            duration_sec=3.5,
+            badge_text="END-TO-END LIVE DEMO SELESAI",
+            title_text="FactAudit Agent",
+            subtitle_line1="Accuracy 83.3%  •  Macro-F1 83.1%  •  Anti-Hallucination 100%",
+            subtitle_line2="Kode Sumber, 3 Colab Notebooks, & Aplikasi Streamlit Tersedia di GitHub",
+            footer_text="github.com/Nurdiansyah-Pratama/factaudit-nlp-agent  |  Terima Kasih",
+        )
+    else:
+        print("[1/4] Menggunakan animasi Intro & Outro HD yang sudah dirender...")
 
     print("[2/4] Menjalankan Streamlit server lokal di port", PORT)
-    st_exe = Path(sys.executable).parent / "streamlit.exe"
-    st_cmd = [str(st_exe), "run", str(ROOT / "app.py"), "--server.port", str(PORT), "--server.headless", "true"]
+    st_cmd = [sys.executable, "-m", "streamlit", "run", str(ROOT / "app.py"), "--server.port", str(PORT), "--server.headless", "true"]
     st_proc = subprocess.Popen(st_cmd, cwd=str(ROOT), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     try:
         wait_for_streamlit(timeout_sec=45)

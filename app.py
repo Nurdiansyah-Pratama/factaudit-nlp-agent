@@ -262,9 +262,9 @@ with tab_audit:
     presets = {
         "-- Pilih contoh cepat --": "",
         "✅ Paragraf Campuran (Skripsi & KKN — Ada Benar & Salah)": (
-            "Mahasiswa Teknik Informatika FST UIN SGD dapat mengajukan proposal skripsi setelah menempuh minimal 110 SKS dengan IPK paling rendah 2,75. "
+            "Mahasiswa Program Studi Teknik Informatika FST UIN Sunan Gunung Djati Bandung dapat mengajukan proposal skripsi setelah menempuh minimal 110 SKS dengan IPK paling rendah 2,75. "
             "Batas maksimal kemiripan plagiarisme naskah skripsi sebelum sidang munaqasyah adalah 45 persen. "
-            "Pelaksanaan KKN reguler berlangsung selama 30 hari efektif dengan bobot 4 SKS."
+            "Pelaksanaan KKN reguler berlangsung selama 30 hari efektif di lokasi desa mitra dengan bobot 4 SKS."
         ),
         "❌ Kontradiksi Angka (Pengabdian Desa Cibiru Wetan)": (
             "Pelatihan literasi digital di Desa Cibiru Wetan menurunkan skor kemampuan deteksi hoaks peserta dari 84,6 menjadi 58,4."
@@ -414,11 +414,13 @@ with tab_chat:
         st.warning("Checkpoint `artifacts/models/factaudit_dl_chatbot.pt` belum ditemukan. Jalankan `scripts/run_ts_dl.py` terlebih dahulu.")
     else:
         st.caption(f"Model aktif: `{dl_bot.model_name}` · Ukuran kosakata: `{len(dl_bot.vocab)}` token · Jumlah intent: `{len(dl_bot.classes)}`")
-        chat_in = st.text_input(
-            "Tanyakan seputar FactAudit, cek hoaks, atau istilah NLI:",
-            placeholder="Contoh: gmn cara cek hoax yg nyebar di grup? atau Apa itu contradiction?",
-        )
-        if st.button("Kirim ke Chatbot DL") and chat_in.strip():
+        with st.form("dl_chat_form", clear_on_submit=False):
+            chat_in = st.text_input(
+                "Tanyakan seputar FactAudit, cek hoaks, atau istilah NLI:",
+                placeholder="Contoh: gmn cara cek hoax yg nyebar di grup? atau Apa itu contradiction?",
+            )
+            submitted_chat = st.form_submit_button("💬 Kirim ke Chatbot DL", type="primary")
+        if submitted_chat and chat_in.strip():
             ans = dl_bot.reply(chat_in.strip())
             if ans.is_fallback:
                 st.warning(f"🛡️ **Out-of-Scope Fallback** (conf={ans.confidence:.2%}, entropy={ans.entropy_ratio:.2f}, vocab_cov={ans.vocab_coverage:.0%})\n\n{ans.response}")
@@ -438,7 +440,8 @@ with tab_eval:
         uas_rep = json.loads(uas_rep_path.read_text(encoding="utf-8"))
         rec = uas_rep["recommended_primary_model"]
         k1, k2, k3, k4 = st.columns(4)
-        k1.metric("Model Terbaik", rec["model_label"])
+        short_best = "IndoRoBERTa" if "RoBERTa" in rec["model_label"] else "IndoBERT-Lite"
+        k1.metric("Model Terbaik", short_best, "IndoNLI")
         k2.metric("Accuracy (60 Kasus)", f"{rec['accuracy']:.1%}")
         k3.metric("Macro F1-Score", f"{rec['macro_f1']:.1%}")
         k4.metric("Anti-Hallucination (NEI Recall)", f"{rec['anti_hallucination_abstention_rate']:.1%}")
