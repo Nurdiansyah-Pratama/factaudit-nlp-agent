@@ -1,0 +1,462 @@
+{
+  "metadata": {
+    "name": "FactAudit Claim-Evidence NLI Dataset (Indonesian)",
+    "version": "1.0.0",
+    "labels": ["entailment", "contradiction", "neutral"],
+    "description": "Dataset pasangan klaim dan bukti berbahasa Indonesia untuk melatih modul Machine Learning verifikasi klaim (entailment, contradiction, neutral)."
+  },
+  "pairs": [
+    {
+      "claim": "Bandung berada di Jawa Barat",
+      "evidence": "Bandung adalah ibu kota Provinsi Jawa Barat di Indonesia.",
+      "label": "entailment"
+    },
+    {
+      "claim": "Air mendidih pada suhu 100 derajat Celsius",
+      "evidence": "Pada tekanan atmosfer standar 1 atm, air murni mendidih pada suhu 100 derajat Celsius.",
+      "label": "entailment"
+    },
+    {
+      "claim": "Indonesia merdeka pada tahun 1945",
+      "evidence": "Proklamasi kemerdekaan Republik Indonesia dibacakan pada tanggal 17 Agustus 1945.",
+      "label": "entailment"
+    },
+    {
+      "claim": "Jakarta adalah ibu kota Indonesia saat ini",
+      "evidence": "Secara administratif saat ini Jakarta masih berstatus sebagai ibu kota negara Indonesia.",
+      "label": "entailment"
+    },
+    {
+      "claim": "Bumi mengelilingi Matahari",
+      "evidence": "Dalam tata surya, planet Bumi bergerak mengorbit mengelilingi Matahari setiap 365 hari.",
+      "label": "entailment"
+    },
+    {
+      "claim": "Vaksin polio membantu mencegah kelumpuhan akibat virus polio",
+      "evidence": "Menurut WHO, pemberian vaksin polio efektif mencegah infeksi virus polio dan risiko kelumpuhan.",
+      "label": "entailment"
+    },
+    {
+      "claim": "Surabaya terletak di Provinsi Jawa Timur",
+      "evidence": "Kota Surabaya merupakan pusat pemerintahan dan ibu kota Provinsi Jawa Timur.",
+      "label": "entailment"
+    },
+    {
+      "claim": "Bahasa resmi negara Indonesia adalah Bahasa Indonesia",
+      "evidence": "Undang-Undang Dasar 1945 menetapkan bahwa bahasa negara resmi Republik Indonesia adalah Bahasa Indonesia.",
+      "label": "entailment"
+    },
+    {
+      "claim": "Gunung Semeru berada di Pulau Jawa",
+      "evidence": "Gunung Semeru adalah gunung berapi tertinggi di Pulau Jawa yang terletak di Jawa Timur.",
+      "label": "entailment"
+    },
+    {
+      "claim": "Vitamin C dapat ditemukan pada buah jeruk",
+      "evidence": "Buah jeruk merupakan salah satu sumber alami vitamin C yang baik bagi daya tahan tubuh.",
+      "label": "entailment"
+    },
+    {
+      "claim": "Paus adalah mamalia laut",
+      "evidence": "Meskipun hidup di lautan, paus termasuk kelompok mamalia yang bernapas dengan paru-paru dan menyusui anaknya.",
+      "label": "entailment"
+    },
+    {
+      "claim": "Yogyakarta terkenal dengan julukan Kota Pelajar",
+      "evidence": "Daerah Istimewa Yogyakarta dikenal luas di Indonesia dengan julukan Kota Pelajar karena banyaknya perguruan tinggi.",
+      "label": "entailment"
+    },
+    {
+      "claim": "Oksigen dibutuhkan manusia untuk bernapas",
+      "evidence": "Sistem pernapasan manusia memerlukan gas oksigen dari udara agar metabolisme sel dapat berjalan.",
+      "label": "entailment"
+    },
+    {
+      "claim": "Danau Toba terletak di Sumatera Utara",
+      "evidence": "Danau Toba merupakan danau vulkanik terbesar di Indonesia yang berada di Provinsi Sumatera Utara.",
+      "label": "entailment"
+    },
+    {
+      "claim": "Bulan adalah satelit alami Bumi",
+      "evidence": "Bumi memiliki satu satelit alami yang dikenal sebagai Bulan yang mengorbit mengelilingi Bumi.",
+      "label": "entailment"
+    },
+    {
+      "claim": "Borobudur adalah candi Buddha di Jawa Tengah",
+      "evidence": "Candi Borobudur yang terletak di Magelang, Jawa Tengah, merupakan candi Buddha terbesar di dunia.",
+      "label": "entailment"
+    },
+    {
+      "claim": "Rupiah adalah mata uang resmi Indonesia",
+      "evidence": "Bank Indonesia mengeluarkan Rupiah sebagai satu-satunya mata uang resmi yang sah di Indonesia.",
+      "label": "entailment"
+    },
+    {
+      "claim": "Fotosintesis pada tumbuhan membutuhkan cahaya matahari",
+      "evidence": "Proses fotosintesis terjadi pada klorofil tumbuhan dengan bantuan energi cahaya matahari.",
+      "label": "entailment"
+    },
+    {
+      "claim": "Makassar berada di Sulawesi Selatan",
+      "evidence": "Kota Makassar merupakan ibu kota Provinsi Sulawesi Selatan di kawasan Indonesia Timur.",
+      "label": "entailment"
+    },
+    {
+      "claim": "BMKG bertugas memantau gempa bumi dan cuaca di Indonesia",
+      "evidence": "Badan Meteorologi Klimatologi dan Geofisika atau BMKG berwenang memantau informasi cuaca, iklim, dan gempa bumi di Indonesia.",
+      "label": "entailment"
+    },
+    {
+      "claim": "Kopi mengandung kafein",
+      "evidence": "Biji kopi secara alami mengandung senyawa kafein yang bersifat stimulan ringan.",
+      "label": "entailment"
+    },
+    {
+      "claim": "Bali adalah provinsi yang terkenal dengan pariwisata pantainya",
+      "evidence": "Provinsi Bali dikenal secara internasional sebagai destinasi pariwisata pantai dan budaya unggulan.",
+      "label": "entailment"
+    },
+    {
+      "claim": "Suhu beku air murni adalah 0 derajat Celsius",
+      "evidence": "Pada tekanan normal, air murni berubah menjadi es dan membeku pada suhu 0 derajat Celsius.",
+      "label": "entailment"
+    },
+    {
+      "claim": "Jantung memompa darah ke seluruh tubuh manusia",
+      "evidence": "Organ jantung berfungsi utama memompa darah yang kaya oksigen ke seluruh jaringan tubuh manusia.",
+      "label": "entailment"
+    },
+    {
+      "claim": "Kalimantan merupakan salah satu pulau besar di Indonesia",
+      "evidence": "Pulau Kalimantan termasuk lima pulau terbesar di wilayah kepulauan Indonesia.",
+      "label": "entailment"
+    },
+    {
+      "claim": "Hutan hujan tropis menyerap karbon dioksida",
+      "evidence": "Ekosistem hutan hujan tropis berperan penting menyerap gas karbon dioksida dari atmosfer.",
+      "label": "entailment"
+    },
+    {
+      "claim": "Medan merupakan ibu kota Provinsi Sumatera Utara",
+      "evidence": "Pusat pemerintahan Provinsi Sumatera Utara berada di Kota Medan.",
+      "label": "entailment"
+    },
+    {
+      "claim": "Merokok meningkatkan risiko penyakit paru-paru",
+      "evidence": "Penelitian medis membuktikan bahwa kebiasaan merokok meningkatkan risiko kanker dan penyakit paru-paru kronis.",
+      "label": "entailment"
+    },
+    {
+      "claim": "Komodo adalah kadal terbesar yang hidup di Indonesia",
+      "evidence": "Biawak komodo yang hidup di Nusa Tenggara Timur merupakan spesies kadal terbesar di dunia.",
+      "label": "entailment"
+    },
+    {
+      "claim": "Inflasi diukur oleh Badan Pusat Statistik di Indonesia",
+      "evidence": "Badan Pusat Statistik secara rutin menghitung dan merilis angka inflasi nasional setiap bulan di Indonesia.",
+      "label": "entailment"
+    },
+
+    {
+      "claim": "Bandung berada di Jawa Tengah",
+      "evidence": "Bandung adalah ibu kota Provinsi Jawa Barat di Indonesia.",
+      "label": "contradiction"
+    },
+    {
+      "claim": "Air mendidih pada suhu 50 derajat Celsius",
+      "evidence": "Pada tekanan atmosfer standar 1 atm, air murni mendidih pada suhu 100 derajat Celsius.",
+      "label": "contradiction"
+    },
+    {
+      "claim": "Indonesia merdeka pada tahun 1950",
+      "evidence": "Proklamasi kemerdekaan Republik Indonesia dibacakan pada tanggal 17 Agustus 1945.",
+      "label": "contradiction"
+    },
+    {
+      "claim": "Matahari mengelilingi Bumi",
+      "evidence": "Dalam tata surya, planet Bumi bergerak mengorbit mengelilingi Matahari, bukan sebaliknya.",
+      "label": "contradiction"
+    },
+    {
+      "claim": "Surabaya terletak di Provinsi Jawa Barat",
+      "evidence": "Kota Surabaya merupakan ibu kota Provinsi Jawa Timur.",
+      "label": "contradiction"
+    },
+    {
+      "claim": "Paus bukan mamalia melainkan ikan bertulang",
+      "evidence": "Paus adalah mamalia laut yang menyusui anaknya dan bukan termasuk kelompok ikan.",
+      "label": "contradiction"
+    },
+    {
+      "claim": "Air murni tidak mendidih pada suhu 100 derajat Celsius",
+      "evidence": "Pada tekanan 1 atm, air murni mendidih tepat pada suhu 100 derajat Celsius.",
+      "label": "contradiction"
+    },
+    {
+      "claim": "Vaksin polio tidak bermanfaat untuk mencegah polio",
+      "evidence": "Menurut WHO, vaksin polio sangat efektif mencegah infeksi virus polio dan kelumpuhan.",
+      "label": "contradiction"
+    },
+    {
+      "claim": "Danau Toba terletak di Pulau Sulawesi",
+      "evidence": "Danau Toba merupakan danau vulkanik besar yang berada di Provinsi Sumatera Utara, Pulau Sumatera.",
+      "label": "contradiction"
+    },
+    {
+      "claim": "Candi Borobudur terletak di Provinsi Bali",
+      "evidence": "Candi Borobudur adalah candi Buddha bersejarah yang terletak di Magelang, Jawa Tengah.",
+      "label": "contradiction"
+    },
+    {
+      "claim": "Dolar adalah mata uang resmi negara Indonesia",
+      "evidence": "Satu-satunya mata uang resmi yang sah di negara Indonesia adalah Rupiah, bukan Dolar.",
+      "label": "contradiction"
+    },
+    {
+      "claim": "Fotosintesis tidak membutuhkan cahaya matahari sama sekali",
+      "evidence": "Proses fotosintesis pada tumbuhan hijau memerlukan energi cahaya matahari untuk menghasilkan glukosa.",
+      "label": "contradiction"
+    },
+    {
+      "claim": "Makassar berada di Provinsi Jawa Timur",
+      "evidence": "Kota Makassar merupakan ibu kota Provinsi Sulawesi Selatan.",
+      "label": "contradiction"
+    },
+    {
+      "claim": "Kopi sama sekali tidak mengandung kafein",
+      "evidence": "Biji kopi secara alami mengandung kafein sebagai senyawa aktif utamanya.",
+      "label": "contradiction"
+    },
+    {
+      "claim": "Suhu beku air murni adalah 25 derajat Celsius",
+      "evidence": "Pada tekanan atmosfer normal, air murni membeku pada suhu 0 derajat Celsius.",
+      "label": "contradiction"
+    },
+    {
+      "claim": "Merokok tidak berpengaruh buruk terhadap paru-paru",
+      "evidence": "Berbagai studi medis membuktikan merokok meningkatkan risiko penyakit paru-paru dan serangan jantung.",
+      "label": "contradiction"
+    },
+    {
+      "claim": "Medan adalah ibu kota Provinsi Sumatera Barat",
+      "evidence": "Medan merupakan ibu kota Provinsi Sumatera Utara, sedangkan ibu kota Sumatera Barat adalah Padang.",
+      "label": "contradiction"
+    },
+    {
+      "claim": "Bumi hanya memiliki dua bulan alami",
+      "evidence": "Planet Bumi hanya memiliki satu satelit alami yaitu Bulan.",
+      "label": "contradiction"
+    },
+    {
+      "claim": "Gunung Semeru berada di Pulau Kalimantan",
+      "evidence": "Gunung Semeru adalah gunung berapi aktif yang terletak di Pulau Jawa, Provinsi Jawa Timur.",
+      "label": "contradiction"
+    },
+    {
+      "claim": "Manusia tidak memerlukan oksigen untuk bernapas",
+      "evidence": "Manusia membutuhkan oksigen dari udara untuk proses pernapasan dan kelangsungan hidup.",
+      "label": "contradiction"
+    },
+    {
+      "claim": "Bahasa resmi Indonesia bukan Bahasa Indonesia",
+      "evidence": "Berdasarkan UUD 1945, bahasa resmi negara Republik Indonesia adalah Bahasa Indonesia.",
+      "label": "contradiction"
+    },
+    {
+      "claim": "Komodo adalah mamalia kecil yang hidup di kutub",
+      "evidence": "Komodo adalah spesies kadal besar reptil yang hidup di iklim tropis Nusa Tenggara Timur.",
+      "label": "contradiction"
+    },
+    {
+      "claim": "Buah jeruk tidak mengandung vitamin C",
+      "evidence": "Buah jeruk dikenal luas sebagai buah yang kaya akan kandungan vitamin C.",
+      "label": "contradiction"
+    },
+    {
+      "claim": "Jantung tidak berfungsi memompa darah",
+      "evidence": "Fungsi utama organ jantung adalah memompa darah ke seluruh bagian tubuh.",
+      "label": "contradiction"
+    },
+    {
+      "claim": "Satu tahun kabisat terdiri dari 360 hari",
+      "evidence": "Tahun kabisat dalam kalender Masehi memiliki jumlah 366 hari dengan bulan Februari sebanyak 29 hari.",
+      "label": "contradiction"
+    },
+    {
+      "claim": "Minum air garam dapat menyembuhkan COVID-19 secara instan",
+      "evidence": "WHO menegaskan bahwa berkumur atau minum air garam tidak dapat menyembuhkan infeksi virus COVID-19.",
+      "label": "contradiction"
+    },
+    {
+      "claim": "Indonesia tidak memiliki zona waktu WITA",
+      "evidence": "Wilayah Indonesia terbagi atas tiga zona waktu resmi, yaitu WIB, WITA, dan WIT.",
+      "label": "contradiction"
+    },
+    {
+      "claim": "Jakarta terletak di Pulau Sumatera",
+      "evidence": "DKI Jakarta berada di pesisir barat laut Pulau Jawa.",
+      "label": "contradiction"
+    },
+    {
+      "claim": "Hutan hujan tropis tidak menyerap karbon dioksida",
+      "evidence": "Hutan hujan tropis berperan besar menyerap karbon dioksida dari udara melalui tumbuhan.",
+      "label": "contradiction"
+    },
+    {
+      "claim": "Proklamasi Indonesia dibacakan pada tahun 1942",
+      "evidence": "Soekarno dan Mohammad Hatta membacakan Proklamasi Kemerdekaan Indonesia pada 17 Agustus 1945.",
+      "label": "contradiction"
+    },
+
+    {
+      "claim": "Budi adalah seorang dokter spesialis bedah",
+      "evidence": "Budi bekerja setiap hari di sebuah gedung perkantoran di Jakarta Pusat.",
+      "label": "neutral"
+    },
+    {
+      "claim": "Harga beras akan turun 30 persen bulan depan",
+      "evidence": "Pemerintah melakukan rapat koordinasi mengenai ketersediaan pangan nasional minggu ini.",
+      "label": "neutral"
+    },
+    {
+      "claim": "Bandung adalah kota dengan biaya hidup termahal di Indonesia",
+      "evidence": "Bandung adalah ibu kota Provinsi Jawa Barat yang dikenal sebagai kota kreatif.",
+      "label": "neutral"
+    },
+    {
+      "claim": "Tim nasional akan menjuarai turnamen tahun depan",
+      "evidence": "Para pemain tim nasional menjalani pemusatan latihan intensif selama dua pekan.",
+      "label": "neutral"
+    },
+    {
+      "claim": "Siti lulus dengan predikat cumlaude",
+      "evidence": "Siti menghadiri upacara wisuda sarjana di universitasnya pada hari Sabtu.",
+      "label": "neutral"
+    },
+    {
+      "claim": "Perusahaan teknologi itu akan meluncurkan ponsel lipat bulan Oktober",
+      "evidence": "Perusahaan tersebut mencatat peningkatan penjualan laptop sebesar 12 persen pada kuartal ini.",
+      "label": "neutral"
+    },
+    {
+      "claim": "Kopi Arabika lebih enak dibandingkan kopi Robusta",
+      "evidence": "Indonesia merupakan salah satu negara produsen kopi Arabika dan Robusta di dunia.",
+      "label": "neutral"
+    },
+    {
+      "claim": "Andi memiliki dua ekor kucing peliharaan di rumahnya",
+      "evidence": "Andi sering membeli makanan hewan di toko dekat rumahnya setiap akhir pekan.",
+      "label": "neutral"
+    },
+    {
+      "claim": "Besok pagi akan turun hujan lebat di seluruh wilayah Surabaya",
+      "evidence": "Kota Surabaya merupakan ibu kota Provinsi Jawa Timur dengan suhu udara cukup hangat.",
+      "label": "neutral"
+    },
+    {
+      "claim": "Rina adalah warga asli Kota Medan",
+      "evidence": "Rina sedang berlibur bersama keluarganya mengunjungi Danau Toba di Sumatera Utara.",
+      "label": "neutral"
+    },
+    {
+      "claim": "Film terbaru itu meraih lebih dari lima juta penonton",
+      "evidence": "Film tersebut resmi mulai tayang serentak di jaringan bioskop nasional pada hari Kamis.",
+      "label": "neutral"
+    },
+    {
+      "claim": "Jembatan baru tersebut menghabiskan anggaran 500 miliar rupiah",
+      "evidence": "Jembatan penghubung antar kabupaten itu diresmikan oleh gubernur pagi tadi.",
+      "label": "neutral"
+    },
+    {
+      "claim": "Semua siswa kelas 12 diterima di perguruan tinggi negeri",
+      "evidence": "Sekolah mengadakan sesi bimbingan belajar persiapan ujian masuk perguruan tinggi.",
+      "label": "neutral"
+    },
+    {
+      "claim": "Kereta cepat rute baru akan dibuka tahun 2028",
+      "evidence": "Kementerian Perhubungan sedang membahas peningkatan layanan transportasi publik di Pulau Jawa.",
+      "label": "neutral"
+    },
+    {
+      "claim": "Restoran itu merupakan restoran tertua di Yogyakarta",
+      "evidence": "Restoran tersebut menyajikan menu gudeg tradisional dan ramai dikunjungi wisatawan.",
+      "label": "neutral"
+    },
+    {
+      "claim": "Tanaman hias tersebut berasal dari Amerika Selatan",
+      "evidence": "Tanaman hias daun lebar sedang populer dijual di pasar bunga lokal akhir-akhir ini.",
+      "label": "neutral"
+    },
+    {
+      "claim": "Dina menang lomba lari maraton tingkat nasional",
+      "evidence": "Dina berlatih lari pagi di stadion setiap hari Selasa dan Kamis.",
+      "label": "neutral"
+    },
+    {
+      "claim": "Penjualan kendaraan listrik di Bali naik tiga kali lipat",
+      "evidence": "Stasiun pengisian kendaraan listrik umum mulai dipasang di beberapa titik wisata Bali.",
+      "label": "neutral"
+    },
+    {
+      "claim": "Novel tersebut ditulis selama empat tahun",
+      "evidence": "Penulis buku itu baru saja mengadakan acara bedah novel di sebuah toko buku.",
+      "label": "neutral"
+    },
+    {
+      "claim": "Pak Hasan menjabat sebagai kepala sekolah sejak 2018",
+      "evidence": "Pak Hasan menyampaikan sambutan pada acara peringatan hari pendidikan nasional di sekolah.",
+      "label": "neutral"
+    },
+    {
+      "claim": "Aplikasi baru itu sudah diunduh 10 juta pengguna",
+      "evidence": "Tim pengembang merilis pembaruan tampilan antarmuka aplikasi pada versi terbaru.",
+      "label": "neutral"
+    },
+    {
+      "claim": "Museum sejarah itu tutup setiap hari Senin",
+      "evidence": "Museum tersebut menyimpan berbagai koleksi arkeologi dari era kerajaan Nusantara.",
+      "label": "neutral"
+    },
+    {
+      "claim": "Baterai ponsel seri baru bertahan hingga 48 jam",
+      "evidence": "Ponsel pintar terbaru hadir dengan tiga pilihan warna dan kamera beresolusi tinggi.",
+      "label": "neutral"
+    },
+    {
+      "claim": "Doni bekerja sebagai insinyur perangkat lunak",
+      "evidence": "Doni membawa tas ransel dan naik komuter menuju kawasan perkantoran setiap pagi.",
+      "label": "neutral"
+    },
+    {
+      "claim": "Festival kuliner akan dihadiri 50 ribu pengunjung",
+      "evidence": "Pemerintah daerah menyiapkan area parkir tambahan di sekitar alun-alun kota.",
+      "label": "neutral"
+    },
+    {
+      "claim": "Harga tiket pesawat ke Makassar akan naik saat libur sekolah",
+      "evidence": "Maskapai penerbangan menambah dua jadwal penerbangan harian menuju Bandara Sultan Hasanuddin.",
+      "label": "neutral"
+    },
+    {
+      "claim": "Gunung Semeru meletus setiap lima tahun sekali",
+      "evidence": "Gunung Semeru merupakan gunung tertinggi di Pulau Jawa yang populer di kalangan pendaki.",
+      "label": "neutral"
+    },
+    {
+      "claim": "Mahasiswa jurusan komputer lebih suka bekerja jarak jauh",
+      "evidence": "Fakultas Ilmu Komputer meresmikan laboratorium kecerdasan buatan baru bulan lalu.",
+      "label": "neutral"
+    },
+    {
+      "claim": "Perpustakaan kota memiliki lebih dari 200 ribu judul buku",
+      "evidence": "Perpustakaan daerah memperluas ruang baca anak dan menyediakan akses internet gratis.",
+      "label": "neutral"
+    },
+    {
+      "claim": "Wisatawan mancanegara paling menyukai pantai di selatan Bali",
+      "evidence": "Industri pariwisata Bali menyumbang kontribusi signifikan terhadap ekonomi daerah setempat.",
+      "label": "neutral"
+    }
+  ]
+}

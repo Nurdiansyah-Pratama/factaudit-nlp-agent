@@ -1,0 +1,1039 @@
+{
+  "benchmark_size": 60,
+  "corpus_summary": {
+    "total_documents": 12,
+    "total_chunks": 35,
+    "categories": {
+      "Penelitian": 24,
+      "Pengabdian": 11
+    },
+    "custom_chunks": 0
+  },
+  "retrieval_ablation": {
+    "bm25": {
+      "num_queries": 56,
+      "recall_at_1": 0.9464,
+      "recall_at_3": 0.9821,
+      "recall_at_5": 1.0,
+      "mrr": 0.9658,
+      "avg_latency_ms": 15.24
+    },
+    "dense": {
+      "num_queries": 56,
+      "recall_at_1": 0.875,
+      "recall_at_3": 0.9286,
+      "recall_at_5": 0.9821,
+      "mrr": 0.9113,
+      "avg_latency_ms": 15.56
+    },
+    "hybrid": {
+      "num_queries": 56,
+      "recall_at_1": 0.9286,
+      "recall_at_3": 0.9821,
+      "recall_at_5": 1.0,
+      "mrr": 0.9568,
+      "avg_latency_ms": 16.52
+    }
+  },
+  "model_comparison": [
+    {
+      "model_label": "Baseline ML\n(TF-IDF+LR)",
+      "model_name": "Baseline_ML_TFIDF_LogReg",
+      "total_cases": 60,
+      "accuracy": 0.55,
+      "macro_precision": 0.587,
+      "macro_recall": 0.5929,
+      "macro_f1": 0.5453,
+      "anti_hallucination_abstention_rate": 0.9333,
+      "avg_latency_ms": 17.75,
+      "confusion_matrix": [
+        [
+          10,
+          4,
+          10
+        ],
+        [
+          5,
+          9,
+          7
+        ],
+        [
+          0,
+          1,
+          14
+        ]
+      ],
+      "labels": [
+        "SUPPORTED",
+        "REFUTED",
+        "NOT ENOUGH INFORMATION"
+      ],
+      "classification_report": {
+        "SUPPORTED": {
+          "precision": 0.6666666666666666,
+          "recall": 0.4166666666666667,
+          "f1-score": 0.5128205128205128,
+          "support": 24.0
+        },
+        "REFUTED": {
+          "precision": 0.6428571428571429,
+          "recall": 0.42857142857142855,
+          "f1-score": 0.5142857142857142,
+          "support": 21.0
+        },
+        "NOT ENOUGH INFORMATION": {
+          "precision": 0.45161290322580644,
+          "recall": 0.9333333333333333,
+          "f1-score": 0.6086956521739131,
+          "support": 15.0
+        },
+        "accuracy": 0.55,
+        "macro avg": {
+          "precision": 0.5870455709165386,
+          "recall": 0.5928571428571429,
+          "f1-score": 0.5452672930933801,
+          "support": 60.0
+        },
+        "weighted avg": {
+          "precision": 0.6045698924731183,
+          "recall": 0.55,
+          "f1-score": 0.5373021181716833,
+          "support": 60.0
+        }
+      },
+      "robustness_by_challenge": {
+        "negation": {
+          "count": 11,
+          "accuracy": 0.5455
+        },
+        "numerical": {
+          "count": 18,
+          "accuracy": 0.3333
+        },
+        "out_of_domain": {
+          "count": 4,
+          "accuracy": 1.0
+        },
+        "paraphrase": {
+          "count": 7,
+          "accuracy": 0.5714
+        },
+        "standard": {
+          "count": 9,
+          "accuracy": 0.3333
+        },
+        "unanswerable": {
+          "count": 11,
+          "accuracy": 0.9091
+        }
+      },
+      "error_mode_counts": {
+        "Over-Cautious Abstention (Terlalu Konservatif)": 10,
+        "Semantic Paraphrase / Nuance Mismatch": 5,
+        "Numerical Sensitivity (Perbedaan Angka/Satuan Halus)": 6,
+        "Implicit/Explicit Negation Error": 5,
+        "Retrieval Miss (Dokumen Rujukan Tidak Masuk Top-3)": 1
+      },
+      "error_examples": [
+        {
+          "id": "EVAL-01",
+          "claim": "Mahasiswa Teknik Informatika FST UIN SGD Bandung dapat mengajukan proposal skripsi setelah menempuh minimal 110 SKS dengan IPK paling rendah 2,75.",
+          "expected_label": "SUPPORTED",
+          "predicted_label": "NOT ENOUGH INFORMATION",
+          "confidence": 0.3647,
+          "correct": false,
+          "challenge_type": "standard",
+          "expected_doc_id": "DOC-01",
+          "retrieved_top_docs": [
+            "DOC-01",
+            "DOC-01",
+            "DOC-01"
+          ],
+          "primary_citation": "[DOC-01 | Pedoman Penulisan Tugas Akhir dan Skripsi Teknik Informatika FST UIN SGD Bandung — Halaman 12 - Syarat Pengajuan Proposal]",
+          "latency_ms": 63.2,
+          "error_mode": "Over-Cautious Abstention (Terlalu Konservatif)",
+          "rationale": "Bukti terdekat pada [DOC-01 | Pedoman Penulisan Tugas Akhir dan Skripsi Teknik Informatika FST UIN SGD Bandung — Halaman 12 - Syarat Pengajuan Proposal] membahas topik terkait, namun tidak cukup untuk memastikan kebenaran maupun kesalahan klaim."
+        },
+        {
+          "id": "EVAL-02",
+          "claim": "Batas maksimal tingkat kemiripan plagiarisme naskah skripsi di FST UIN SGD sebelum sidang munaqasyah adalah 20 persen.",
+          "expected_label": "SUPPORTED",
+          "predicted_label": "NOT ENOUGH INFORMATION",
+          "confidence": 0.409,
+          "correct": false,
+          "challenge_type": "numerical",
+          "expected_doc_id": "DOC-01",
+          "retrieved_top_docs": [
+            "DOC-01",
+            "DOC-01",
+            "DOC-06"
+          ],
+          "primary_citation": "[DOC-01 | Pedoman Penulisan Tugas Akhir dan Skripsi Teknik Informatika FST UIN SGD Bandung — Halaman 18 - Batas Maksimal Kemiripan Plagiarisme]",
+          "latency_ms": 19.1,
+          "error_mode": "Over-Cautious Abstention (Terlalu Konservatif)",
+          "rationale": "Bukti terdekat pada [DOC-01 | Pedoman Penulisan Tugas Akhir dan Skripsi Teknik Informatika FST UIN SGD Bandung — Halaman 18 - Batas Maksimal Kemiripan Plagiarisme] membahas topik terkait, namun tidak cukup untuk memastikan kebenaran maupun kesalahan klaim."
+        },
+        {
+          "id": "EVAL-03",
+          "claim": "Setiap mahasiswa skripsi dibimbing oleh dua dosen pembimbing, yaitu Pembimbing I dan Pembimbing II.",
+          "expected_label": "SUPPORTED",
+          "predicted_label": "NOT ENOUGH INFORMATION",
+          "confidence": 0.3996,
+          "correct": false,
+          "challenge_type": "standard",
+          "expected_doc_id": "DOC-01",
+          "retrieved_top_docs": [
+            "DOC-01",
+            "DOC-09",
+            "DOC-02"
+          ],
+          "primary_citation": "[DOC-01 | Pedoman Penulisan Tugas Akhir dan Skripsi Teknik Informatika FST UIN SGD Bandung — Halaman 24 - Pembimbing dan Publikasi]",
+          "latency_ms": 19.8,
+          "error_mode": "Over-Cautious Abstention (Terlalu Konservatif)",
+          "rationale": "Bukti terdekat pada [DOC-01 | Pedoman Penulisan Tugas Akhir dan Skripsi Teknik Informatika FST UIN SGD Bandung — Halaman 24 - Pembimbing dan Publikasi] membahas topik terkait, namun tidak cukup untuk memastikan kebenaran maupun kesalahan klaim."
+        },
+        {
+          "id": "EVAL-05",
+          "claim": "KKN reguler berlangsung selama 30 hari efektif di desa mitra dengan bobot 4 SKS.",
+          "expected_label": "SUPPORTED",
+          "predicted_label": "NOT ENOUGH INFORMATION",
+          "confidence": 0.3898,
+          "correct": false,
+          "challenge_type": "numerical",
+          "expected_doc_id": "DOC-02",
+          "retrieved_top_docs": [
+            "DOC-02",
+            "DOC-02",
+            "DOC-02"
+          ],
+          "primary_citation": "[DOC-02 | Pedoman Kuliah Kerja Nyata (KKN) dan Pengabdian Kepada Masyarakat LP2M — Halaman 9 - Durasi dan Bobot SKS]",
+          "latency_ms": 17.4,
+          "error_mode": "Over-Cautious Abstention (Terlalu Konservatif)",
+          "rationale": "Bukti terdekat pada [DOC-02 | Pedoman Kuliah Kerja Nyata (KKN) dan Pengabdian Kepada Masyarakat LP2M — Halaman 9 - Durasi dan Bobot SKS] membahas topik terkait, namun tidak cukup untuk memastikan kebenaran maupun kesalahan klaim."
+        },
+        {
+          "id": "EVAL-06",
+          "claim": "Kelompok mahasiswa KKN wajib membuat laporan akhir pengabdian, artikel pengabdian, video dokumentasi 5 sampai 10 menit, dan logbook harian.",
+          "expected_label": "SUPPORTED",
+          "predicted_label": "NOT ENOUGH INFORMATION",
+          "confidence": 0.4017,
+          "correct": false,
+          "challenge_type": "paraphrase",
+          "expected_doc_id": "DOC-02",
+          "retrieved_top_docs": [
+            "DOC-02",
+            "DOC-02",
+            "DOC-01"
+          ],
+          "primary_citation": "[DOC-02 | Pedoman Kuliah Kerja Nyata (KKN) dan Pengabdian Kepada Masyarakat LP2M — Halaman 14 - Luaran Pengabdian Masyarakat]",
+          "latency_ms": 19.2,
+          "error_mode": "Over-Cautious Abstention (Terlalu Konservatif)",
+          "rationale": "Bukti terdekat pada [DOC-02 | Pedoman Kuliah Kerja Nyata (KKN) dan Pengabdian Kepada Masyarakat LP2M — Halaman 14 - Luaran Pengabdian Masyarakat] membahas topik terkait, namun tidak cukup untuk memastikan kebenaran maupun kesalahan klaim."
+        },
+        {
+          "id": "EVAL-08",
+          "claim": "Data latih pada dataset IndoNLI berjumlah 10.330 pasangan premis dan hipotesis, sedangkan data validasinya berjumlah 2.197 pasangan.",
+          "expected_label": "SUPPORTED",
+          "predicted_label": "NOT ENOUGH INFORMATION",
+          "confidence": 0.3375,
+          "correct": false,
+          "challenge_type": "numerical",
+          "expected_doc_id": "DOC-03",
+          "retrieved_top_docs": [
+            "DOC-03",
+            "DOC-12",
+            "DOC-03"
+          ],
+          "primary_citation": "[DOC-03 | Studi Benchmark Natural Language Inference Bahasa Indonesia (IndoNLI) — Bagian 3 - Ukuran dan Pembagian Data]",
+          "latency_ms": 15.6,
+          "error_mode": "Over-Cautious Abstention (Terlalu Konservatif)",
+          "rationale": "Self-critique: keyakinan NLI (33.75%) di bawah ambang batas (36%), sehingga dikalibrasi menjadi NOT ENOUGH INFORMATION."
+        },
+        {
+          "id": "EVAL-11",
+          "claim": "Arsitektur indobenchmark/indobert-base-p1 memiliki 12 lapisan encoder Transformer, ukuran hidden 768, dan tokenizer WordPiece.",
+          "expected_label": "SUPPORTED",
+          "predicted_label": "NOT ENOUGH INFORMATION",
+          "confidence": 0.3884,
+          "correct": false,
+          "challenge_type": "standard",
+          "expected_doc_id": "DOC-04",
+          "retrieved_top_docs": [
+            "DOC-04",
+            "DOC-04",
+            "DOC-03"
+          ],
+          "primary_citation": "[DOC-04 | Arsitektur IndoBERT dan Ekosistem IndoNLU untuk Pemrosesan Bahasa Indonesia — Bagian 3.2 - Tokenisasi WordPiece]",
+          "latency_ms": 18.3,
+          "error_mode": "Over-Cautious Abstention (Terlalu Konservatif)",
+          "rationale": "Bukti terdekat pada [DOC-04 | Arsitektur IndoBERT dan Ekosistem IndoNLU untuk Pemrosesan Bahasa Indonesia — Bagian 3.2 - Tokenisasi WordPiece] membahas topik terkait, namun tidak cukup untuk memastikan kebenaran maupun kesalahan klaim."
+        },
+        {
+          "id": "EVAL-14",
+          "claim": "Fabrikasi, falsifikasi, dan plagiarisme termasuk tiga bentuk pelanggaran berat integritas ilmiah.",
+          "expected_label": "SUPPORTED",
+          "predicted_label": "REFUTED",
+          "confidence": 0.5255,
+          "correct": false,
+          "challenge_type": "standard",
+          "expected_doc_id": "DOC-06",
+          "retrieved_top_docs": [
+            "DOC-06",
+            "DOC-06",
+            "DOC-01"
+          ],
+          "primary_citation": "[DOC-06 | Etika Publikasi Ilmiah, Integritas Riset, dan Penggunaan Generative AI di Perguruan Tinggi — Pasal 3 - Fabrikasi, Falsifikasi, dan Plagiarisme]",
+          "latency_ms": 19.9,
+          "error_mode": "Semantic Paraphrase / Nuance Mismatch",
+          "rationale": "Klaim bertentangan dengan fakta yang tercantum pada [DOC-06 | Etika Publikasi Ilmiah, Integritas Riset, dan Penggunaan Generative AI di Perguruan Tinggi — Pasal 3 - Fabrikasi, Falsifikasi, dan Plagiarisme]."
+        },
+        {
+          "id": "EVAL-18",
+          "claim": "Skema penelitian kolaborasi dosen-mahasiswa LP2M mewajibkan minimal dua mahasiswa aktif sebagai asisten peneliti dengan luaran jurnal minimal SINTA 3.",
+          "expected_label": "SUPPORTED",
+          "predicted_label": "NOT ENOUGH INFORMATION",
+          "confidence": 0.3924,
+          "correct": false,
+          "challenge_type": "numerical",
+          "expected_doc_id": "DOC-09",
+          "retrieved_top_docs": [
+            "DOC-09",
+            "DOC-01",
+            "DOC-01"
+          ],
+          "primary_citation": "[DOC-09 | Panduan Hibah Penelitian Internal dan Pengabdian Masyarakat Puslitpen LP2M — Klaster Penelitian Kolaboratif Dosen-Mahasiswa]",
+          "latency_ms": 21.5,
+          "error_mode": "Over-Cautious Abstention (Terlalu Konservatif)",
+          "rationale": "Bukti terdekat pada [DOC-09 | Panduan Hibah Penelitian Internal dan Pengabdian Masyarakat Puslitpen LP2M — Klaster Penelitian Kolaboratif Dosen-Mahasiswa] membahas topik terkait, namun tidak cukup untuk memastikan kebenaran maupun kesalahan klaim."
+        },
+        {
+          "id": "EVAL-20",
+          "claim": "Pendampingan UMKM di Kecamatan Cileunyi melibatkan 32 pelaku usaha dan 87,5 persen di antaranya rutin mencatat transaksi harian secara digital setelah tiga bulan.",
+          "expected_label": "SUPPORTED",
+          "predicted_label": "NOT ENOUGH INFORMATION",
+          "confidence": 0.3973,
+          "correct": false,
+          "challenge_type": "numerical",
+          "expected_doc_id": "DOC-11",
+          "retrieved_top_docs": [
+            "DOC-11",
+            "DOC-11",
+            "DOC-07"
+          ],
+          "primary_citation": "[DOC-11 | Laporan Pengabdian: Transformasi Digital UMKM Halal melalui Sistem Pencatatan dan Pemasaran Cerdas — Dampak Terukur]",
+          "latency_ms": 18.3,
+          "error_mode": "Over-Cautious Abstention (Terlalu Konservatif)",
+          "rationale": "Bukti terdekat pada [DOC-11 | Laporan Pengabdian: Transformasi Digital UMKM Halal melalui Sistem Pencatatan dan Pemasaran Cerdas — Dampak Terukur] membahas topik terkait, namun tidak cukup untuk memastikan kebenaran maupun kesalahan klaim."
+        },
+        {
+          "id": "EVAL-21",
+          "claim": "Pembagian data train, validation, dan test harus dilakukan sebelum fitting TF-IDF agar tidak terjadi data leakage.",
+          "expected_label": "SUPPORTED",
+          "predicted_label": "REFUTED",
+          "confidence": 0.5259,
+          "correct": false,
+          "challenge_type": "paraphrase",
+          "expected_doc_id": "DOC-12",
+          "retrieved_top_docs": [
+            "DOC-12",
+            "DOC-07",
+            "DOC-07"
+          ],
+          "primary_citation": "[DOC-12 | Standar Evaluasi Model Klasifikasi dan Verifikasi Fakta pada NLP — Pencegahan Data Leakage]",
+          "latency_ms": 18.4,
+          "error_mode": "Semantic Paraphrase / Nuance Mismatch",
+          "rationale": "Klaim bertentangan dengan fakta yang tercantum pada [DOC-12 | Standar Evaluasi Model Klasifikasi dan Verifikasi Fakta pada NLP — Pencegahan Data Leakage]."
+        },
+        {
+          "id": "EVAL-22",
+          "claim": "Syarat minimal pengajuan proposal skripsi Teknik Informatika FST UIN SGD adalah 90 SKS dengan IPK minimal 2,00.",
+          "expected_label": "REFUTED",
+          "predicted_label": "NOT ENOUGH INFORMATION",
+          "confidence": 0.3523,
+          "correct": false,
+          "challenge_type": "numerical",
+          "expected_doc_id": "DOC-01",
+          "retrieved_top_docs": [
+            "DOC-01",
+            "DOC-01",
+            "DOC-02"
+          ],
+          "primary_citation": "[DOC-01 | Pedoman Penulisan Tugas Akhir dan Skripsi Teknik Informatika FST UIN SGD Bandung — Halaman 12 - Syarat Pengajuan Proposal]",
+          "latency_ms": 15.1,
+          "error_mode": "Numerical Sensitivity (Perbedaan Angka/Satuan Halus)",
+          "rationale": "Self-critique: keyakinan NLI (35.23%) di bawah ambang batas (36%), sehingga dikalibrasi menjadi NOT ENOUGH INFORMATION."
+        },
+        {
+          "id": "EVAL-23",
+          "claim": "Batas maksimal kemiripan plagiarisme naskah skripsi sebelum sidang munaqasyah adalah 45 persen.",
+          "expected_label": "REFUTED",
+          "predicted_label": "NOT ENOUGH INFORMATION",
+          "confidence": 0.3668,
+          "correct": false,
+          "challenge_type": "numerical",
+          "expected_doc_id": "DOC-01",
+          "retrieved_top_docs": [
+            "DOC-01",
+            "DOC-06",
+            "DOC-06"
+          ],
+          "primary_citation": "[DOC-01 | Pedoman Penulisan Tugas Akhir dan Skripsi Teknik Informatika FST UIN SGD Bandung — Halaman 18 - Batas Maksimal Kemiripan Plagiarisme]",
+          "latency_ms": 17.6,
+          "error_mode": "Numerical Sensitivity (Perbedaan Angka/Satuan Halus)",
+          "rationale": "Bukti terdekat pada [DOC-01 | Pedoman Penulisan Tugas Akhir dan Skripsi Teknik Informatika FST UIN SGD Bandung — Halaman 18 - Batas Maksimal Kemiripan Plagiarisme] membahas topik terkait, namun tidak cukup untuk memastikan kebenaran maupun kesalahan klaim."
+        },
+        {
+          "id": "EVAL-24",
+          "claim": "Mahasiswa skripsi di Teknik Informatika FST UIN SGD hanya dibimbing oleh satu dosen pembimbing saja.",
+          "expected_label": "REFUTED",
+          "predicted_label": "NOT ENOUGH INFORMATION",
+          "confidence": 0.431,
+          "correct": false,
+          "challenge_type": "numerical",
+          "expected_doc_id": "DOC-01",
+          "retrieved_top_docs": [
+            "DOC-01",
+            "DOC-01",
+            "DOC-09"
+          ],
+          "primary_citation": "[DOC-01 | Pedoman Penulisan Tugas Akhir dan Skripsi Teknik Informatika FST UIN SGD Bandung — Halaman 24 - Pembimbing dan Publikasi]",
+          "latency_ms": 18.0,
+          "error_mode": "Numerical Sensitivity (Perbedaan Angka/Satuan Halus)",
+          "rationale": "Bukti terdekat pada [DOC-01 | Pedoman Penulisan Tugas Akhir dan Skripsi Teknik Informatika FST UIN SGD Bandung — Halaman 24 - Pembimbing dan Publikasi] membahas topik terkait, namun tidak cukup untuk memastikan kebenaran maupun kesalahan klaim."
+        },
+        {
+          "id": "EVAL-25",
+          "claim": "Pelaksanaan KKN reguler berlangsung selama 90 hari efektif dengan bobot 2 SKS.",
+          "expected_label": "REFUTED",
+          "predicted_label": "NOT ENOUGH INFORMATION",
+          "confidence": 0.3583,
+          "correct": false,
+          "challenge_type": "numerical",
+          "expected_doc_id": "DOC-02",
+          "retrieved_top_docs": [
+            "DOC-02",
+            "DOC-02",
+            "DOC-02"
+          ],
+          "primary_citation": "[DOC-02 | Pedoman Kuliah Kerja Nyata (KKN) dan Pengabdian Kepada Masyarakat LP2M — Halaman 9 - Durasi dan Bobot SKS]",
+          "latency_ms": 16.2,
+          "error_mode": "Numerical Sensitivity (Perbedaan Angka/Satuan Halus)",
+          "rationale": "Bukti terdekat pada [DOC-02 | Pedoman Kuliah Kerja Nyata (KKN) dan Pengabdian Kepada Masyarakat LP2M — Halaman 9 - Durasi dan Bobot SKS] membahas topik terkait, namun tidak cukup untuk memastikan kebenaran maupun kesalahan klaim."
+        }
+      ]
+    },
+    {
+      "model_label": "IndoRoBERTa\nIndoNLI (Primary)",
+      "model_name": "w11wo/indonesian-roberta-base-indonli",
+      "total_cases": 60,
+      "accuracy": 0.8333,
+      "macro_precision": 0.847,
+      "macro_recall": 0.8512,
+      "macro_f1": 0.8312,
+      "anti_hallucination_abstention_rate": 1.0,
+      "avg_latency_ms": 168.08,
+      "confusion_matrix": [
+        [
+          19,
+          2,
+          3
+        ],
+        [
+          0,
+          16,
+          5
+        ],
+        [
+          0,
+          0,
+          15
+        ]
+      ],
+      "labels": [
+        "SUPPORTED",
+        "REFUTED",
+        "NOT ENOUGH INFORMATION"
+      ],
+      "classification_report": {
+        "SUPPORTED": {
+          "precision": 1.0,
+          "recall": 0.7916666666666666,
+          "f1-score": 0.8837209302325582,
+          "support": 24.0
+        },
+        "REFUTED": {
+          "precision": 0.8888888888888888,
+          "recall": 0.7619047619047619,
+          "f1-score": 0.8205128205128205,
+          "support": 21.0
+        },
+        "NOT ENOUGH INFORMATION": {
+          "precision": 0.6521739130434783,
+          "recall": 1.0,
+          "f1-score": 0.7894736842105263,
+          "support": 15.0
+        },
+        "accuracy": 0.8333333333333334,
+        "macro avg": {
+          "precision": 0.8470209339774556,
+          "recall": 0.8511904761904762,
+          "f1-score": 0.8312358116519682,
+          "support": 60.0
+        },
+        "weighted avg": {
+          "precision": 0.8741545893719807,
+          "recall": 0.8333333333333334,
+          "f1-score": 0.8380362803251421,
+          "support": 60.0
+        }
+      },
+      "robustness_by_challenge": {
+        "negation": {
+          "count": 11,
+          "accuracy": 0.8182
+        },
+        "numerical": {
+          "count": 18,
+          "accuracy": 0.7778
+        },
+        "out_of_domain": {
+          "count": 4,
+          "accuracy": 1.0
+        },
+        "paraphrase": {
+          "count": 7,
+          "accuracy": 0.8571
+        },
+        "standard": {
+          "count": 9,
+          "accuracy": 0.6667
+        },
+        "unanswerable": {
+          "count": 11,
+          "accuracy": 1.0
+        }
+      },
+      "error_mode_counts": {
+        "Over-Cautious Abstention (Terlalu Konservatif)": 4,
+        "Semantic Paraphrase / Nuance Mismatch": 2,
+        "Implicit/Explicit Negation Error": 2,
+        "Numerical Sensitivity (Perbedaan Angka/Satuan Halus)": 2
+      },
+      "error_examples": [
+        {
+          "id": "EVAL-03",
+          "claim": "Setiap mahasiswa skripsi dibimbing oleh dua dosen pembimbing, yaitu Pembimbing I dan Pembimbing II.",
+          "expected_label": "SUPPORTED",
+          "predicted_label": "NOT ENOUGH INFORMATION",
+          "confidence": 0.4489,
+          "correct": false,
+          "challenge_type": "standard",
+          "expected_doc_id": "DOC-01",
+          "retrieved_top_docs": [
+            "DOC-01",
+            "DOC-09",
+            "DOC-02"
+          ],
+          "primary_citation": "[DOC-01 | Pedoman Penulisan Tugas Akhir dan Skripsi Teknik Informatika FST UIN SGD Bandung — Halaman 24 - Pembimbing dan Publikasi]",
+          "latency_ms": 111.0,
+          "error_mode": "Over-Cautious Abstention (Terlalu Konservatif)",
+          "rationale": "Bukti terdekat pada [DOC-01 | Pedoman Penulisan Tugas Akhir dan Skripsi Teknik Informatika FST UIN SGD Bandung — Halaman 24 - Pembimbing dan Publikasi] membahas topik terkait, namun tidak cukup untuk memastikan kebenaran maupun kesalahan klaim."
+        },
+        {
+          "id": "EVAL-09",
+          "claim": "Model Transformer seperti IndoBERT dan XLM-RoBERTa mengungguli metode fitur leksikal tradisional pada benchmark IndoNLI.",
+          "expected_label": "SUPPORTED",
+          "predicted_label": "REFUTED",
+          "confidence": 0.5224,
+          "correct": false,
+          "challenge_type": "paraphrase",
+          "expected_doc_id": "DOC-03",
+          "retrieved_top_docs": [
+            "DOC-03",
+            "DOC-04",
+            "DOC-03"
+          ],
+          "primary_citation": "[DOC-03 | Studi Benchmark Natural Language Inference Bahasa Indonesia (IndoNLI) — Bagian 4 - Temuan Eksperimen]",
+          "latency_ms": 197.0,
+          "error_mode": "Semantic Paraphrase / Nuance Mismatch",
+          "rationale": "Klaim bertentangan dengan fakta yang tercantum pada [DOC-03 | Studi Benchmark Natural Language Inference Bahasa Indonesia (IndoNLI) — Bagian 4 - Temuan Eksperimen]."
+        },
+        {
+          "id": "EVAL-16",
+          "claim": "Rata-rata skor identifikasi hoaks peserta pengabdian di Desa Cibiru Wetan meningkat dari 58,4 menjadi 84,6 pada post-test.",
+          "expected_label": "SUPPORTED",
+          "predicted_label": "NOT ENOUGH INFORMATION",
+          "confidence": 0.5948,
+          "correct": false,
+          "challenge_type": "numerical",
+          "expected_doc_id": "DOC-07",
+          "retrieved_top_docs": [
+            "DOC-07",
+            "DOC-03",
+            "DOC-07"
+          ],
+          "primary_citation": "[DOC-07 | Laporan Pengabdian Masyarakat: Literasi Digital Anti-Hoaks dan Verifikasi Fakta di Desa Cibiru Wetan — Hasil Evaluasi Pre-test dan Post-test]",
+          "latency_ms": 74.4,
+          "error_mode": "Over-Cautious Abstention (Terlalu Konservatif)",
+          "rationale": "Bukti terdekat pada [DOC-07 | Laporan Pengabdian Masyarakat: Literasi Digital Anti-Hoaks dan Verifikasi Fakta di Desa Cibiru Wetan — Hasil Evaluasi Pre-test dan Post-test] membahas topik terkait, namun tidak cukup untuk memastikan kebenaran maupun kesalahan klaim. Angka pada klaim (['58.4', '84.6']) konsisten dengan bukti."
+        },
+        {
+          "id": "EVAL-19",
+          "claim": "Pada mata kuliah NLP 2026, fokus pengembangan Agentic Campus untuk Kelas B adalah Bidang Penelitian atau Pengabdian.",
+          "expected_label": "SUPPORTED",
+          "predicted_label": "REFUTED",
+          "confidence": 0.3714,
+          "correct": false,
+          "challenge_type": "standard",
+          "expected_doc_id": "DOC-10",
+          "retrieved_top_docs": [
+            "DOC-10",
+            "DOC-10",
+            "DOC-10"
+          ],
+          "primary_citation": "[DOC-10 | AI Agent dan Agentic AI dalam Ekosistem Kampus Cerdas (Agentic Campus) — Pembagian Bidang Agentic Campus NLP 2026]",
+          "latency_ms": 166.6,
+          "error_mode": "Semantic Paraphrase / Nuance Mismatch",
+          "rationale": "Klaim bertentangan dengan fakta yang tercantum pada [DOC-10 | AI Agent dan Agentic AI dalam Ekosistem Kampus Cerdas (Agentic Campus) — Pembagian Bidang Agentic Campus NLP 2026]. Angka pada klaim (['2026']) konsisten dengan bukti."
+        },
+        {
+          "id": "EVAL-27",
+          "claim": "Dataset IndoNLI hanya memiliki dua label klasifikasi, yaitu positif dan negatif.",
+          "expected_label": "REFUTED",
+          "predicted_label": "NOT ENOUGH INFORMATION",
+          "confidence": 0.6838,
+          "correct": false,
+          "challenge_type": "standard",
+          "expected_doc_id": "DOC-03",
+          "retrieved_top_docs": [
+            "DOC-03",
+            "DOC-12",
+            "DOC-03"
+          ],
+          "primary_citation": "[DOC-03 | Studi Benchmark Natural Language Inference Bahasa Indonesia (IndoNLI) — Bagian 2 - Konstruksi Dataset]",
+          "latency_ms": 136.3,
+          "error_mode": "Over-Cautious Abstention (Terlalu Konservatif)",
+          "rationale": "Bukti terdekat pada [DOC-03 | Studi Benchmark Natural Language Inference Bahasa Indonesia (IndoNLI) — Bagian 2 - Konstruksi Dataset] membahas topik terkait, namun tidak cukup untuk memastikan kebenaran maupun kesalahan klaim."
+        },
+        {
+          "id": "EVAL-28",
+          "claim": "Pada benchmark IndoNLI, model leksikal tradisional selalu mengalahkan IndoBERT dan XLM-RoBERTa.",
+          "expected_label": "REFUTED",
+          "predicted_label": "NOT ENOUGH INFORMATION",
+          "confidence": 0.6051,
+          "correct": false,
+          "challenge_type": "negation",
+          "expected_doc_id": "DOC-03",
+          "retrieved_top_docs": [
+            "DOC-03",
+            "DOC-04",
+            "DOC-03"
+          ],
+          "primary_citation": "[DOC-03 | Studi Benchmark Natural Language Inference Bahasa Indonesia (IndoNLI) — Bagian 4 - Temuan Eksperimen]",
+          "latency_ms": 190.3,
+          "error_mode": "Implicit/Explicit Negation Error",
+          "rationale": "Bukti terdekat pada [DOC-03 | Studi Benchmark Natural Language Inference Bahasa Indonesia (IndoNLI) — Bagian 4 - Temuan Eksperimen] membahas topik terkait, namun tidak cukup untuk memastikan kebenaran maupun kesalahan klaim."
+        },
+        {
+          "id": "EVAL-35",
+          "claim": "Kegiatan pengabdian di Desa Cibiru Wetan diikuti oleh 200 peserta pada tahun 2022.",
+          "expected_label": "REFUTED",
+          "predicted_label": "NOT ENOUGH INFORMATION",
+          "confidence": 0.5388,
+          "correct": false,
+          "challenge_type": "numerical",
+          "expected_doc_id": "DOC-07",
+          "retrieved_top_docs": [
+            "DOC-07",
+            "DOC-02",
+            "DOC-02"
+          ],
+          "primary_citation": "[DOC-07 | Laporan Pengabdian Masyarakat: Literasi Digital Anti-Hoaks dan Verifikasi Fakta di Desa Cibiru Wetan — Abstrak - Peserta dan Lokasi]",
+          "latency_ms": 68.4,
+          "error_mode": "Numerical Sensitivity (Perbedaan Angka/Satuan Halus)",
+          "rationale": "Bukti terdekat pada [DOC-07 | Laporan Pengabdian Masyarakat: Literasi Digital Anti-Hoaks dan Verifikasi Fakta di Desa Cibiru Wetan — Abstrak - Peserta dan Lokasi] membahas topik terkait, namun tidak cukup untuk memastikan kebenaran maupun kesalahan klaim. Catatan angka: klaim menyebut ['200', '2022'], sedangkan bukti memuat ['2025', '65'] (angka tidak cocok: ['200', '2022'])."
+        },
+        {
+          "id": "EVAL-40",
+          "claim": "Fitting TF-IDF sebaiknya dilakukan pada seluruh data sebelum train-test split untuk mencegah data leakage.",
+          "expected_label": "REFUTED",
+          "predicted_label": "NOT ENOUGH INFORMATION",
+          "confidence": 0.5761,
+          "correct": false,
+          "challenge_type": "negation",
+          "expected_doc_id": "DOC-12",
+          "retrieved_top_docs": [
+            "DOC-12",
+            "DOC-03",
+            "DOC-07"
+          ],
+          "primary_citation": "[DOC-12 | Standar Evaluasi Model Klasifikasi dan Verifikasi Fakta pada NLP — Pencegahan Data Leakage]",
+          "latency_ms": 127.5,
+          "error_mode": "Implicit/Explicit Negation Error",
+          "rationale": "Bukti terdekat pada [DOC-12 | Standar Evaluasi Model Klasifikasi dan Verifikasi Fakta pada NLP — Pencegahan Data Leakage] membahas topik terkait, namun tidak cukup untuk memastikan kebenaran maupun kesalahan klaim."
+        },
+        {
+          "id": "EVAL-55",
+          "claim": "Porsi anggaran hibah penelitian LP2M tahap pertama yang dilaporkan pada minggu kedua Agustus adalah 70 persen.",
+          "expected_label": "SUPPORTED",
+          "predicted_label": "NOT ENOUGH INFORMATION",
+          "confidence": 0.4346,
+          "correct": false,
+          "challenge_type": "numerical",
+          "expected_doc_id": "DOC-09",
+          "retrieved_top_docs": [
+            "DOC-09",
+            "DOC-09",
+            "DOC-02"
+          ],
+          "primary_citation": "[DOC-09 | Panduan Hibah Penelitian Internal dan Pengabdian Masyarakat Puslitpen LP2M — Jadwal Pelaporan Kemajuan]",
+          "latency_ms": 61.3,
+          "error_mode": "Over-Cautious Abstention (Terlalu Konservatif)",
+          "rationale": "Bukti terdekat pada [DOC-09 | Panduan Hibah Penelitian Internal dan Pengabdian Masyarakat Puslitpen LP2M — Jadwal Pelaporan Kemajuan] membahas topik terkait, namun tidak cukup untuk memastikan kebenaran maupun kesalahan klaim. Angka pada klaim (['70%']) konsisten dengan bukti."
+        },
+        {
+          "id": "EVAL-59",
+          "claim": "Mahasiswa yang baru menyelesaikan 60 SKS sudah diperbolehkan mengikuti KKN reguler di UIN SGD Bandung.",
+          "expected_label": "REFUTED",
+          "predicted_label": "NOT ENOUGH INFORMATION",
+          "confidence": 0.7002,
+          "correct": false,
+          "challenge_type": "numerical",
+          "expected_doc_id": "DOC-02",
+          "retrieved_top_docs": [
+            "DOC-02",
+            "DOC-02",
+            "DOC-01"
+          ],
+          "primary_citation": "[DOC-02 | Pedoman Kuliah Kerja Nyata (KKN) dan Pengabdian Kepada Masyarakat LP2M — Halaman 9 - Durasi dan Bobot SKS]",
+          "latency_ms": 225.2,
+          "error_mode": "Numerical Sensitivity (Perbedaan Angka/Satuan Halus)",
+          "rationale": "Bukti terdekat pada [DOC-02 | Pedoman Kuliah Kerja Nyata (KKN) dan Pengabdian Kepada Masyarakat LP2M — Halaman 9 - Durasi dan Bobot SKS] membahas topik terkait, namun tidak cukup untuk memastikan kebenaran maupun kesalahan klaim. Catatan angka: klaim menyebut ['60'], sedangkan bukti memuat ['30', '4', '100'] (angka tidak cocok: ['60'])."
+        }
+      ]
+    },
+    {
+      "model_label": "IndoBERT-Lite\nIndoNLI (Fast)",
+      "model_name": "LazarusNLP/indobert-lite-base-p1-indonli-multilingual-nli-distil-mdeberta",
+      "total_cases": 60,
+      "accuracy": 0.8167,
+      "macro_precision": 0.8254,
+      "macro_recall": 0.8266,
+      "macro_f1": 0.8119,
+      "anti_hallucination_abstention_rate": 0.8667,
+      "avg_latency_ms": 175.52,
+      "confusion_matrix": [
+        [
+          17,
+          2,
+          5
+        ],
+        [
+          0,
+          19,
+          2
+        ],
+        [
+          0,
+          2,
+          13
+        ]
+      ],
+      "labels": [
+        "SUPPORTED",
+        "REFUTED",
+        "NOT ENOUGH INFORMATION"
+      ],
+      "classification_report": {
+        "SUPPORTED": {
+          "precision": 1.0,
+          "recall": 0.7083333333333334,
+          "f1-score": 0.8292682926829268,
+          "support": 24.0
+        },
+        "REFUTED": {
+          "precision": 0.8260869565217391,
+          "recall": 0.9047619047619048,
+          "f1-score": 0.8636363636363636,
+          "support": 21.0
+        },
+        "NOT ENOUGH INFORMATION": {
+          "precision": 0.65,
+          "recall": 0.8666666666666667,
+          "f1-score": 0.7428571428571429,
+          "support": 15.0
+        },
+        "accuracy": 0.8166666666666667,
+        "macro avg": {
+          "precision": 0.8253623188405798,
+          "recall": 0.8265873015873016,
+          "f1-score": 0.8119205997254778,
+          "support": 60.0
+        },
+        "weighted avg": {
+          "precision": 0.8516304347826087,
+          "recall": 0.8166666666666667,
+          "f1-score": 0.8196943300601838,
+          "support": 60.0
+        }
+      },
+      "robustness_by_challenge": {
+        "negation": {
+          "count": 11,
+          "accuracy": 1.0
+        },
+        "numerical": {
+          "count": 18,
+          "accuracy": 0.7778
+        },
+        "out_of_domain": {
+          "count": 4,
+          "accuracy": 1.0
+        },
+        "paraphrase": {
+          "count": 7,
+          "accuracy": 0.7143
+        },
+        "standard": {
+          "count": 9,
+          "accuracy": 0.6667
+        },
+        "unanswerable": {
+          "count": 11,
+          "accuracy": 0.8182
+        }
+      },
+      "error_mode_counts": {
+        "Semantic Paraphrase / Nuance Mismatch": 2,
+        "Over-Cautious Abstention (Terlalu Konservatif)": 5,
+        "Numerical Sensitivity (Perbedaan Angka/Satuan Halus)": 2,
+        "Over-Confident Prediction (Kurang Hati-hati pada Klaim Tanpa Bukti)": 1,
+        "Retrieval Miss (Dokumen Rujukan Tidak Masuk Top-3)": 1
+      },
+      "error_examples": [
+        {
+          "id": "EVAL-01",
+          "claim": "Mahasiswa Teknik Informatika FST UIN SGD Bandung dapat mengajukan proposal skripsi setelah menempuh minimal 110 SKS dengan IPK paling rendah 2,75.",
+          "expected_label": "SUPPORTED",
+          "predicted_label": "REFUTED",
+          "confidence": 0.4044,
+          "correct": false,
+          "challenge_type": "standard",
+          "expected_doc_id": "DOC-01",
+          "retrieved_top_docs": [
+            "DOC-01",
+            "DOC-01",
+            "DOC-01"
+          ],
+          "primary_citation": "[DOC-01 | Pedoman Penulisan Tugas Akhir dan Skripsi Teknik Informatika FST UIN SGD Bandung — Halaman 12 - Syarat Pengajuan Proposal]",
+          "latency_ms": 1460.5,
+          "error_mode": "Semantic Paraphrase / Nuance Mismatch",
+          "rationale": "Klaim bertentangan dengan fakta yang tercantum pada [DOC-01 | Pedoman Penulisan Tugas Akhir dan Skripsi Teknik Informatika FST UIN SGD Bandung — Halaman 12 - Syarat Pengajuan Proposal]. Angka pada klaim (['110', '2.75']) konsisten dengan bukti."
+        },
+        {
+          "id": "EVAL-03",
+          "claim": "Setiap mahasiswa skripsi dibimbing oleh dua dosen pembimbing, yaitu Pembimbing I dan Pembimbing II.",
+          "expected_label": "SUPPORTED",
+          "predicted_label": "NOT ENOUGH INFORMATION",
+          "confidence": 0.3509,
+          "correct": false,
+          "challenge_type": "standard",
+          "expected_doc_id": "DOC-01",
+          "retrieved_top_docs": [
+            "DOC-01",
+            "DOC-09",
+            "DOC-02"
+          ],
+          "primary_citation": "[DOC-01 | Pedoman Penulisan Tugas Akhir dan Skripsi Teknik Informatika FST UIN SGD Bandung — Halaman 24 - Pembimbing dan Publikasi]",
+          "latency_ms": 108.2,
+          "error_mode": "Over-Cautious Abstention (Terlalu Konservatif)",
+          "rationale": "Self-critique: keyakinan NLI (35.09%) di bawah ambang batas (36%), sehingga dikalibrasi menjadi NOT ENOUGH INFORMATION."
+        },
+        {
+          "id": "EVAL-09",
+          "claim": "Model Transformer seperti IndoBERT dan XLM-RoBERTa mengungguli metode fitur leksikal tradisional pada benchmark IndoNLI.",
+          "expected_label": "SUPPORTED",
+          "predicted_label": "NOT ENOUGH INFORMATION",
+          "confidence": 0.3992,
+          "correct": false,
+          "challenge_type": "paraphrase",
+          "expected_doc_id": "DOC-03",
+          "retrieved_top_docs": [
+            "DOC-03",
+            "DOC-04",
+            "DOC-03"
+          ],
+          "primary_citation": "[DOC-03 | Studi Benchmark Natural Language Inference Bahasa Indonesia (IndoNLI) — Bagian 4 - Temuan Eksperimen]",
+          "latency_ms": 198.0,
+          "error_mode": "Over-Cautious Abstention (Terlalu Konservatif)",
+          "rationale": "Bukti terdekat pada [DOC-03 | Studi Benchmark Natural Language Inference Bahasa Indonesia (IndoNLI) — Bagian 4 - Temuan Eksperimen] membahas topik terkait, namun tidak cukup untuk memastikan kebenaran maupun kesalahan klaim."
+        },
+        {
+          "id": "EVAL-16",
+          "claim": "Rata-rata skor identifikasi hoaks peserta pengabdian di Desa Cibiru Wetan meningkat dari 58,4 menjadi 84,6 pada post-test.",
+          "expected_label": "SUPPORTED",
+          "predicted_label": "NOT ENOUGH INFORMATION",
+          "confidence": 0.3852,
+          "correct": false,
+          "challenge_type": "numerical",
+          "expected_doc_id": "DOC-07",
+          "retrieved_top_docs": [
+            "DOC-07",
+            "DOC-03",
+            "DOC-07"
+          ],
+          "primary_citation": "[DOC-07 | Laporan Pengabdian Masyarakat: Literasi Digital Anti-Hoaks dan Verifikasi Fakta di Desa Cibiru Wetan — Hasil Evaluasi Pre-test dan Post-test]",
+          "latency_ms": 91.1,
+          "error_mode": "Over-Cautious Abstention (Terlalu Konservatif)",
+          "rationale": "Bukti terdekat pada [DOC-07 | Laporan Pengabdian Masyarakat: Literasi Digital Anti-Hoaks dan Verifikasi Fakta di Desa Cibiru Wetan — Hasil Evaluasi Pre-test dan Post-test] membahas topik terkait, namun tidak cukup untuk memastikan kebenaran maupun kesalahan klaim. Angka pada klaim (['58.4', '84.6']) konsisten dengan bukti."
+        },
+        {
+          "id": "EVAL-17",
+          "claim": "Indonesia memiliki lebih dari 700 bahasa daerah dan inisiatif DialectPreserve mendokumentasikan bahasa daerah terancam punah dengan persetujuan komunitas.",
+          "expected_label": "SUPPORTED",
+          "predicted_label": "NOT ENOUGH INFORMATION",
+          "confidence": 0.5512,
+          "correct": false,
+          "challenge_type": "paraphrase",
+          "expected_doc_id": "DOC-08",
+          "retrieved_top_docs": [
+            "DOC-08",
+            "DOC-08",
+            "DOC-08"
+          ],
+          "primary_citation": "[DOC-08 | Program Pengabdian Digitalisasi Arsip dan Pelestarian Bahasa Daerah Indonesia Timur (DialectPreserve) — Latar Belakang Pelestarian Bahasa]",
+          "latency_ms": 271.6,
+          "error_mode": "Over-Cautious Abstention (Terlalu Konservatif)",
+          "rationale": "Bukti terdekat pada [DOC-08 | Program Pengabdian Digitalisasi Arsip dan Pelestarian Bahasa Daerah Indonesia Timur (DialectPreserve) — Latar Belakang Pelestarian Bahasa] membahas topik terkait, namun tidak cukup untuk memastikan kebenaran maupun kesalahan klaim. Angka pada klaim (['700']) konsisten dengan bukti."
+        },
+        {
+          "id": "EVAL-18",
+          "claim": "Skema penelitian kolaborasi dosen-mahasiswa LP2M mewajibkan minimal dua mahasiswa aktif sebagai asisten peneliti dengan luaran jurnal minimal SINTA 3.",
+          "expected_label": "SUPPORTED",
+          "predicted_label": "NOT ENOUGH INFORMATION",
+          "confidence": 0.3708,
+          "correct": false,
+          "challenge_type": "numerical",
+          "expected_doc_id": "DOC-09",
+          "retrieved_top_docs": [
+            "DOC-09",
+            "DOC-01",
+            "DOC-01"
+          ],
+          "primary_citation": "[DOC-09 | Panduan Hibah Penelitian Internal dan Pengabdian Masyarakat Puslitpen LP2M — Klaster Penelitian Kolaboratif Dosen-Mahasiswa]",
+          "latency_ms": 199.8,
+          "error_mode": "Over-Cautious Abstention (Terlalu Konservatif)",
+          "rationale": "Bukti terdekat pada [DOC-09 | Panduan Hibah Penelitian Internal dan Pengabdian Masyarakat Puslitpen LP2M — Klaster Penelitian Kolaboratif Dosen-Mahasiswa] membahas topik terkait, namun tidak cukup untuk memastikan kebenaran maupun kesalahan klaim. Angka pada klaim (['3']) konsisten dengan bukti."
+        },
+        {
+          "id": "EVAL-19",
+          "claim": "Pada mata kuliah NLP 2026, fokus pengembangan Agentic Campus untuk Kelas B adalah Bidang Penelitian atau Pengabdian.",
+          "expected_label": "SUPPORTED",
+          "predicted_label": "REFUTED",
+          "confidence": 0.4708,
+          "correct": false,
+          "challenge_type": "standard",
+          "expected_doc_id": "DOC-10",
+          "retrieved_top_docs": [
+            "DOC-10",
+            "DOC-10",
+            "DOC-10"
+          ],
+          "primary_citation": "[DOC-10 | AI Agent dan Agentic AI dalam Ekosistem Kampus Cerdas (Agentic Campus) — Pembagian Bidang Agentic Campus NLP 2026]",
+          "latency_ms": 204.5,
+          "error_mode": "Semantic Paraphrase / Nuance Mismatch",
+          "rationale": "Klaim bertentangan dengan fakta yang tercantum pada [DOC-10 | AI Agent dan Agentic AI dalam Ekosistem Kampus Cerdas (Agentic Campus) — Pembagian Bidang Agentic Campus NLP 2026]. Angka pada klaim (['2026']) konsisten dengan bukti."
+        },
+        {
+          "id": "EVAL-35",
+          "claim": "Kegiatan pengabdian di Desa Cibiru Wetan diikuti oleh 200 peserta pada tahun 2022.",
+          "expected_label": "REFUTED",
+          "predicted_label": "NOT ENOUGH INFORMATION",
+          "confidence": 0.4169,
+          "correct": false,
+          "challenge_type": "numerical",
+          "expected_doc_id": "DOC-07",
+          "retrieved_top_docs": [
+            "DOC-07",
+            "DOC-02",
+            "DOC-02"
+          ],
+          "primary_citation": "[DOC-07 | Laporan Pengabdian Masyarakat: Literasi Digital Anti-Hoaks dan Verifikasi Fakta di Desa Cibiru Wetan — Abstrak - Peserta dan Lokasi]",
+          "latency_ms": 72.6,
+          "error_mode": "Numerical Sensitivity (Perbedaan Angka/Satuan Halus)",
+          "rationale": "Bukti terdekat pada [DOC-07 | Laporan Pengabdian Masyarakat: Literasi Digital Anti-Hoaks dan Verifikasi Fakta di Desa Cibiru Wetan — Abstrak - Peserta dan Lokasi] membahas topik terkait, namun tidak cukup untuk memastikan kebenaran maupun kesalahan klaim. Catatan angka: klaim menyebut ['200', '2022'], sedangkan bukti memuat ['2025', '65'] (angka tidak cocok: ['200', '2022'])."
+        },
+        {
+          "id": "EVAL-45",
+          "claim": "Nilai konstanta k pada Reciprocal Rank Fusion yang paling optimal untuk seluruh korpus bahasa daerah adalah 120.",
+          "expected_label": "NOT ENOUGH INFORMATION",
+          "predicted_label": "REFUTED",
+          "confidence": 0.3968,
+          "correct": false,
+          "challenge_type": "unanswerable",
+          "expected_doc_id": "DOC-05",
+          "retrieved_top_docs": [
+            "DOC-08",
+            "DOC-04",
+            "DOC-05"
+          ],
+          "primary_citation": "[DOC-08 | Program Pengabdian Digitalisasi Arsip dan Pelestarian Bahasa Daerah Indonesia Timur (DialectPreserve) — Latar Belakang Pelestarian Bahasa]",
+          "latency_ms": 145.2,
+          "error_mode": "Over-Confident Prediction (Kurang Hati-hati pada Klaim Tanpa Bukti)",
+          "rationale": "Klaim bertentangan dengan fakta yang tercantum pada [DOC-08 | Program Pengabdian Digitalisasi Arsip dan Pelestarian Bahasa Daerah Indonesia Timur (DialectPreserve) — Latar Belakang Pelestarian Bahasa]. Catatan angka: klaim menyebut ['120'], sedangkan bukti memuat ['700'] (angka tidak cocok: ['120'])."
+        },
+        {
+          "id": "EVAL-50",
+          "claim": "Nilai rata-rata UAS mata kuliah Pemrosesan Bahasa Alami tahun 2025 di UIN SGD mencapai 88,5.",
+          "expected_label": "NOT ENOUGH INFORMATION",
+          "predicted_label": "REFUTED",
+          "confidence": 0.4432,
+          "correct": false,
+          "challenge_type": "unanswerable",
+          "expected_doc_id": "DOC-10",
+          "retrieved_top_docs": [
+            "DOC-06",
+            "DOC-04",
+            "DOC-07"
+          ],
+          "primary_citation": "[DOC-06 | Etika Publikasi Ilmiah, Integritas Riset, dan Penggunaan Generative AI di Perguruan Tinggi — Pasal 8 - Batas Proporsi AI pada Penilaian Mata Kuliah]",
+          "latency_ms": 201.7,
+          "error_mode": "Retrieval Miss (Dokumen Rujukan Tidak Masuk Top-3)",
+          "rationale": "Klaim bertentangan dengan fakta yang tercantum pada [DOC-06 | Etika Publikasi Ilmiah, Integritas Riset, dan Penggunaan Generative AI di Perguruan Tinggi — Pasal 8 - Batas Proporsi AI pada Penilaian Mata Kuliah]. Catatan angka: klaim menyebut ['2025', '88.5'], sedangkan bukti memuat ['2026', '50%'] (angka tidak cocok: ['2025', '88.5'])."
+        },
+        {
+          "id": "EVAL-59",
+          "claim": "Mahasiswa yang baru menyelesaikan 60 SKS sudah diperbolehkan mengikuti KKN reguler di UIN SGD Bandung.",
+          "expected_label": "REFUTED",
+          "predicted_label": "NOT ENOUGH INFORMATION",
+          "confidence": 0.5201,
+          "correct": false,
+          "challenge_type": "numerical",
+          "expected_doc_id": "DOC-02",
+          "retrieved_top_docs": [
+            "DOC-02",
+            "DOC-02",
+            "DOC-01"
+          ],
+          "primary_citation": "[DOC-02 | Pedoman Kuliah Kerja Nyata (KKN) dan Pengabdian Kepada Masyarakat LP2M — Halaman 9 - Durasi dan Bobot SKS]",
+          "latency_ms": 252.8,
+          "error_mode": "Numerical Sensitivity (Perbedaan Angka/Satuan Halus)",
+          "rationale": "Bukti terdekat pada [DOC-02 | Pedoman Kuliah Kerja Nyata (KKN) dan Pengabdian Kepada Masyarakat LP2M — Halaman 9 - Durasi dan Bobot SKS] membahas topik terkait, namun tidak cukup untuk memastikan kebenaran maupun kesalahan klaim. Catatan angka: klaim menyebut ['60'], sedangkan bukti memuat ['30', '4', '100'] (angka tidak cocok: ['60'])."
+        }
+      ]
+    }
+  ],
+  "recommended_primary_model": {
+    "model_label": "IndoRoBERTa IndoNLI (Primary)",
+    "model_name": "w11wo/indonesian-roberta-base-indonli",
+    "accuracy": 0.8333,
+    "macro_f1": 0.8312,
+    "anti_hallucination_abstention_rate": 1.0
+  },
+  "charts": {
+    "retrieval_ablation": "C:\\Users\\asus\\.gemini\\antigravity\\scratch\\factaudit-nlp-agent\\artifacts\\evaluation\\uas_retrieval_ablation.png",
+    "model_comparison": "C:\\Users\\asus\\.gemini\\antigravity\\scratch\\factaudit-nlp-agent\\artifacts\\evaluation\\uas_model_comparison.png",
+    "confusion_matrix": "C:\\Users\\asus\\.gemini\\antigravity\\scratch\\factaudit-nlp-agent\\artifacts\\evaluation\\uas_confusion_matrix.png",
+    "robustness_breakdown": "C:\\Users\\asus\\.gemini\\antigravity\\scratch\\factaudit-nlp-agent\\artifacts\\evaluation\\uas_robustness_breakdown.png"
+  }
+}

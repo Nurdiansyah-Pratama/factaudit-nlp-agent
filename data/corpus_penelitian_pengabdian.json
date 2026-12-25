@@ -1,0 +1,260 @@
+{
+  "metadata": {
+    "name": "Korpus Penelitian & Pengabdian Agentic Campus (Kelas B)",
+    "version": "1.0.0",
+    "language": "id",
+    "domain": "penelitian-dan-pengabdian-kampus",
+    "institution": "Program Studi Teknik Informatika, FST UIN Sunan Gunung Djati Bandung",
+    "description": "Korpus rujukan resmi dan artikel ilmiah penelitian serta pengabdian masyarakat untuk FactAudit Agent."
+  },
+  "documents": [
+    {
+      "doc_id": "DOC-01",
+      "title": "Pedoman Penulisan Tugas Akhir dan Skripsi Teknik Informatika FST UIN SGD Bandung",
+      "category": "Penelitian",
+      "year": 2026,
+      "source": "Panduan Akademik FST UIN SGD Bandung, Bab II-IV",
+      "sections": [
+        {
+          "section": "Halaman 12 - Syarat Pengajuan Proposal",
+          "text": "Mahasiswa Program Studi Teknik Informatika FST UIN Sunan Gunung Djati Bandung dapat mengajukan proposal skripsi setelah menempuh minimal 110 SKS dengan IPK kumulatif paling rendah 2,75 dan telah lulus mata kuliah Metodologi Penelitian."
+        },
+        {
+          "section": "Halaman 18 - Batas Maksimal Kemiripan Plagiarisme",
+          "text": "Setiap naskah skripsi wajib melalui uji kemiripan teks (similarity check) menggunakan perangkat deteksi plagiarisme resmi fakultas dengan batas maksimal tingkat kemiripan sebesar 20 persen sebelum mendaftar sidang munaqasyah."
+        },
+        {
+          "section": "Halaman 24 - Pembimbing dan Publikasi",
+          "text": "Setiap mahasiswa dibimbing oleh dua orang dosen pembimbing, yaitu Pembimbing I dan Pembimbing II, serta dianjurkan menghasilkan luaran artikel ilmiah yang disubmit ke jurnal terakreditasi SINTA atau prosiding seminar nasional."
+        }
+      ]
+    },
+    {
+      "doc_id": "DOC-02",
+      "title": "Pedoman Kuliah Kerja Nyata (KKN) dan Pengabdian Kepada Masyarakat LP2M",
+      "category": "Pengabdian",
+      "year": 2026,
+      "source": "Buku Panduan KKN Sisdamas LP2M UIN SGD Bandung",
+      "sections": [
+        {
+          "section": "Halaman 5 - Model KKN Sisdamas",
+          "text": "Program KKN di UIN Sunan Gunung Djati Bandung menerapkan pendekatan Berbasis Pemberdayaan Masyarakat atau Sisdamas yang menekankan partisipasi aktif warga desa dalam empat siklus: sosialisasi awal, refleksi sosial, pemetaan sosial, dan pelaksanaan program."
+        },
+        {
+          "section": "Halaman 9 - Durasi dan Bobot SKS",
+          "text": "Pelaksanaan KKN reguler berlangsung selama 30 hari efektif di lokasi desa mitra dengan bobot 4 SKS dan wajib diikuti oleh mahasiswa yang telah menyelesaikan minimal 100 SKS."
+        },
+        {
+          "section": "Halaman 14 - Luaran Pengabdian Masyarakat",
+          "text": "Kelompok mahasiswa KKN wajib menyusun laporan akhir pengabdian, artikel pengabdian masyarakat, video dokumentasi kegiatan berdurasi 5 hingga 10 menit, serta logbook harian yang diverifikasi oleh Dosen Pembimbing Lapangan."
+        }
+      ]
+    },
+    {
+      "doc_id": "DOC-03",
+      "title": "Studi Benchmark Natural Language Inference Bahasa Indonesia (IndoNLI)",
+      "category": "Penelitian",
+      "year": 2021,
+      "source": "Mahendra et al., EMNLP 2021 (ir-nlp-csui/indonli)",
+      "sections": [
+        {
+          "section": "Bagian 2 - Konstruksi Dataset",
+          "text": "IndoNLI merupakan dataset Natural Language Inference pertama yang ditulis dan dianotasi langsung oleh penutur asli Bahasa Indonesia dengan tiga label utama, yaitu entailment, neutral, dan contradiction."
+        },
+        {
+          "section": "Bagian 3 - Ukuran dan Pembagian Data",
+          "text": "Dataset IndoNLI terdiri atas lebih dari 17.700 pasangan premis dan hipotesis yang dibagi menjadi data latih sebanyak 10.330 pasangan, data validasi sebanyak 2.197 pasangan, serta dua set uji yaitu test_lay dan test_expert."
+        },
+        {
+          "section": "Bagian 4 - Temuan Eksperimen",
+          "text": "Hasil eksperimen IndoNLI menunjukkan bahwa model pra-latih berbasis Transformer seperti IndoBERT dan XLM-RoBERTa melampaui model berbasis fitur leksikal tradisional, namun masih mengalami penurunan kinerja pada subset test_expert yang mengandung penalaran implisit dan negasi kompleks."
+        }
+      ]
+    },
+    {
+      "doc_id": "DOC-04",
+      "title": "Arsitektur IndoBERT dan Ekosistem IndoNLU untuk Pemrosesan Bahasa Indonesia",
+      "category": "Penelitian",
+      "year": 2020,
+      "source": "Wilie et al., AACL-IJCNLP 2020 (IndoNLU Benchmark)",
+      "sections": [
+        {
+          "section": "Bagian 3.1 - Korpus Pra-pelatihan Indo4B",
+          "text": "IndoBERT dilatih dari awal menggunakan korpus Indo4B yang berisi sekitar 4 miliar kata dari lebih dari 23 gigabyte teks Bahasa Indonesia yang mencakup artikel berita, Wikipedia Indonesia, media sosial, dan komentar daring."
+        },
+        {
+          "section": "Bagian 3.2 - Tokenisasi WordPiece",
+          "text": "Model indobenchmark/indobert-base-p1 menggunakan arsitektur BERT-base dengan 12 lapisan encoder Transformer, 12 attention heads, ukuran hidden 768, serta tokenizer WordPiece dengan kosakata sebanyak 30.521 subword token."
+        },
+        {
+          "section": "Bagian 5 - Evaluasi Benchmark",
+          "text": "Pada 12 tugas IndoNLU yang mencakup analisis sentimen, pengenalan entitas bernama, dan penalaran tekstual, IndoBERT mencapai skor rata-rata yang lebih tinggi dibandingkan Multilingual BERT (mBERT) karena kosakata dan distribusi bahasanya khusus Bahasa Indonesia."
+        }
+      ]
+    },
+    {
+      "doc_id": "DOC-05",
+      "title": "Retrieval-Augmented Generation (RAG) untuk Mengurangi Halusinasi pada Sistem Tanya Jawab Ilmiah",
+      "category": "Penelitian",
+      "year": 2024,
+      "source": "Lewis et al. (2020) & Kajian Sistem RAG Akademik (2024)",
+      "sections": [
+        {
+          "section": "Bagian 1 - Prinsip Grounding RAG",
+          "text": "Retrieval-Augmented Generation menggabungkan komponen pencari dokumen (retriever) dengan model bahasa untuk mendasarkan jawaban pada bukti eksternal yang dapat diverifikasi, sehingga menekan risiko halusinasi faktual."
+        },
+        {
+          "section": "Bagian 2 - Hybrid Retrieval dengan RRF",
+          "text": "Pendekatan Hybrid Retrieval memadukan pencarian leksikal seperti BM25 yang unggul pada kecocokan istilah teknis atau angka eksak dengan pencarian semantik dense embedding, lalu menggabungkan peringkatnya menggunakan Reciprocal Rank Fusion (RRF)."
+        },
+        {
+          "section": "Bagian 4 - Metrik Evaluasi RAG",
+          "text": "Evaluasi sistem RAG mencakup metrik tahap retrieval seperti Recall@K dan Mean Reciprocal Rank (MRR), serta metrik tahap verifikasi seperti faithfulness, citation accuracy, dan tingkat penolakan saat bukti tidak tersedia."
+        }
+      ]
+    },
+    {
+      "doc_id": "DOC-06",
+      "title": "Etika Publikasi Ilmiah, Integritas Riset, dan Penggunaan Generative AI di Perguruan Tinggi",
+      "category": "Penelitian",
+      "year": 2026,
+      "source": "Pedoman Integritas Akademik & Etika AI Perguruan Tinggi",
+      "sections": [
+        {
+          "section": "Pasal 3 - Fabrikasi, Falsifikasi, dan Plagiarisme",
+          "text": "Tiga bentuk pelanggaran berat integritas ilmiah meliputi fabrikasi data yaitu mengarang data fiktif, falsifikasi yaitu memanipulasi hasil eksperimen secara tidak sah, dan plagiarisme yaitu mengambil karya pihak lain tanpa sitasi yang semestinya."
+        },
+        {
+          "section": "Pasal 6 - Penggunaan Generative AI yang Bertanggung Jawab",
+          "text": "Penggunaan perangkat Generative AI dalam penyusunan tugas dan karya ilmiah tidak boleh menggantikan kontribusi intelektual penulis, wajib dideklarasikan secara transparan, dan seluruh klaim serta referensi yang dihasilkan wajib diverifikasi terhadap sumber primer."
+        },
+        {
+          "section": "Pasal 8 - Batas Proporsi AI pada Penilaian Mata Kuliah",
+          "text": "Pada penilaian mata kuliah Pemrosesan Bahasa Alami 2026, penggunaan Generative AI melebihi 50 persen tanpa pemahaman dan validasi mandiri menjadi pertimbangan pengurangan nilai oleh dosen pengampu."
+        }
+      ]
+    },
+    {
+      "doc_id": "DOC-07",
+      "title": "Laporan Pengabdian Masyarakat: Literasi Digital Anti-Hoaks dan Verifikasi Fakta di Desa Cibiru Wetan",
+      "category": "Pengabdian",
+      "year": 2025,
+      "source": "Jurnal Pengabdian Masyarakat Informatika FST UIN SGD, Vol. 6 No. 2",
+      "sections": [
+        {
+          "section": "Abstrak - Peserta dan Lokasi",
+          "text": "Kegiatan pengabdian masyarakat pelatihan literasi digital dan verifikasi fakta dilaksanakan di Desa Cibiru Wetan, Kabupaten Bandung pada bulan Agustus 2025 dengan melibatkan 65 peserta yang terdiri dari perangkat desa, guru madrasah, dan karang taruna."
+        },
+        {
+          "section": "Hasil Evaluasi Pre-test dan Post-test",
+          "text": "Hasil evaluasi menunjukkan peningkatan skor rata-rata kemampuan identifikasi informasi hoaks peserta dari 58,4 pada pre-test menjadi 84,6 pada post-test, atau meningkat sebesar 26,2 poin setelah pelatihan praktik verifikasi sumber."
+        },
+        {
+          "section": "Rekomendasi Keberlanjutan",
+          "text": "Tim pengabdian merekomendasikan penyediaan alat bantu cek fakta berbasis chatbot berbahasa Indonesia yang mudah digunakan melalui ponsel pintar agar warga dapat memverifikasi pesan berantai sebelum menyebarkannya."
+        }
+      ]
+    },
+    {
+      "doc_id": "DOC-08",
+      "title": "Program Pengabdian Digitalisasi Arsip dan Pelestarian Bahasa Daerah Indonesia Timur (DialectPreserve)",
+      "category": "Pengabdian",
+      "year": 2026,
+      "source": "Laporan Inisiatif Riset & Pengabdian Komunitas Linguistik Digital",
+      "sections": [
+        {
+          "section": "Latar Belakang Pelestarian Bahasa",
+          "text": "Indonesia memiliki lebih dari 700 bahasa daerah, namun sebagian besar bahasa di wilayah Indonesia Timur tergolong low-resource languages yang terancam punah akibat berkurangnya penutur muda dan minimnya dokumentasi korpus digital."
+        },
+        {
+          "section": "Metode Dokumentasi Digital",
+          "text": "Inisiatif DialectPreserve memanfaatkan perekaman audio penutur asli, transkripsi fonetik otomatis, normalisasi ortografi, serta penyusunan glosarium dan korpus berformat CSV maupun CoNLL-U dengan melibatkan verifikasi ahli bahasa lokal."
+        },
+        {
+          "section": "Prinsip Persetujuan Komunitas",
+          "text": "Setiap perekaman tuturan adat dan data bahasa daerah wajib memperoleh persetujuan tertulis (informed consent) dari tokoh masyarakat dan penutur asli serta menjaga kepemilikan budaya komunitas setempat."
+        }
+      ]
+    },
+    {
+      "doc_id": "DOC-09",
+      "title": "Panduan Hibah Penelitian Internal dan Pengabdian Masyarakat Puslitpen LP2M",
+      "category": "Penelitian",
+      "year": 2026,
+      "source": "Petunjuk Teknis Hibah Riset LP2M UIN SGD Bandung 2026",
+      "sections": [
+        {
+          "section": "Klaster Penelitian Kolaboratif Dosen-Mahasiswa",
+          "text": "Skema Penelitian Pembinaan dan Kolaborasi Dosen-Mahasiswa mewajibkan keterlibatan minimal dua mahasiswa aktif sebagai asisten peneliti dengan luaran wajib berupa artikel pada jurnal nasional terakreditasi minimal SINTA 3."
+        },
+        {
+          "section": "Jadwal Pelaporan Kemajuan",
+          "text": "Penerima hibah penelitian wajib mengunggah laporan kemajuan dan penggunaan anggaran tahap pertama sebesar 70 persen paling lambat pada minggu kedua bulan Agustus setiap tahun anggaran berjalan."
+        },
+        {
+          "section": "Luaran Tambahan HKI",
+          "text": "Penelitian terapan di bidang teknologi informasi dan kecerdasan artifisial didorong untuk mendaftarkan Hak Kekayaan Intelektual (HKI) berupa hak cipta program komputer sebagai luaran tambahan yang bernilai tambah pada evaluasi akhir."
+        }
+      ]
+    },
+    {
+      "doc_id": "DOC-10",
+      "title": "AI Agent dan Agentic AI dalam Ekosistem Kampus Cerdas (Agentic Campus)",
+      "category": "Penelitian",
+      "year": 2026,
+      "source": "Modul Pertemuan 15 Pemrosesan Bahasa Alami - Dr. Dian Sa'adillah Maylawati",
+      "sections": [
+        {
+          "section": "Komponen Utama AI Agent",
+          "text": "Arsitektur AI Agent berbasis NLP terdiri atas empat komponen inti yaitu Perception untuk menerima dan memahami input, Memory untuk menyimpan konteks jangka pendek dan panjang, Brain atau modul penalaran berbasis model bahasa, serta Action untuk mengeksekusi alat dan menghasilkan respons."
+        },
+        {
+          "section": "Pembagian Bidang Agentic Campus NLP 2026",
+          "text": "Pada mata kuliah Pemrosesan Bahasa Alami 2026, pengembangan Agentic Campus dibagi menjadi tiga fokus tema kelas: Kelas A pada Bidang Pendidikan, Kelas B pada Bidang Penelitian atau Pengabdian, dan Kelas C pada Bidang Mutu, Tata Kelola, atau Layanan Administrasi."
+        },
+        {
+          "section": "Keamanan dan Evaluasi Agentic AI",
+          "text": "Evaluasi AI Agent tidak hanya mengukur akurasi prediksi, tetapi juga keberhasilan pemanggilan alat (tool use), ketahanan terhadap input di luar domain (out-of-scope), identifikasi failure mode, serta prinsip responsible AI."
+        }
+      ]
+    },
+    {
+      "doc_id": "DOC-11",
+      "title": "Laporan Pengabdian: Transformasi Digital UMKM Halal melalui Sistem Pencatatan dan Pemasaran Cerdas",
+      "category": "Pengabdian",
+      "year": 2025,
+      "source": "Prosiding Pengabdian Masyarakat FST UIN SGD 2025",
+      "sections": [
+        {
+          "section": "Ringkasan Pelaksanaan",
+          "text": "Program pendampingan UMKM binaan di Kecamatan Cileunyi mendampingi 32 pelaku usaha kuliner dan kerajinan selama 3 bulan untuk menerapkan pencatatan keuangan digital dan katalog produk daring."
+        },
+        {
+          "section": "Dampak Terukur",
+          "text": "Setelah pendampingan selama tiga bulan, sebanyak 28 dari 32 UMKM atau 87,5 persen peserta rutin mencatat transaksi harian secara digital dan melaporkan rata-rata peningkatan jangkauan pesanan daring sebesar 34 persen."
+        }
+      ]
+    },
+    {
+      "doc_id": "DOC-12",
+      "title": "Standar Evaluasi Model Klasifikasi dan Verifikasi Fakta pada NLP",
+      "category": "Penelitian",
+      "year": 2025,
+      "source": "Referensi Metodologi Evaluasi NLP (Jurafsky & Martin; RPS NLP 2026)",
+      "sections": [
+        {
+          "section": "Metrik Klasifikasi Tidak Seimbang",
+          "text": "Pada tugas klasifikasi teks dan verifikasi klaim multi-kelas, Macro F1-Score lebih disarankan dibandingkan akurasi semata karena memberikan bobot yang setara bagi setiap kelas termasuk kelas minoritas."
+        },
+        {
+          "section": "Analisis Kesalahan (Error Analysis)",
+          "text": "Error analysis yang sistematis mengelompokkan kesalahan prediksi model ke dalam kategori konkret seperti kegagalan memahami negasi, ketidaksesuaian angka atau satuan, keterbatasan konteks multi-kalimat, serta pergeseran domain untuk menentukan perbaikan terarah."
+        },
+        {
+          "section": "Pencegahan Data Leakage",
+          "text": "Dalam eksperimen NLP, pembagian data train, validation, dan test wajib dilakukan sebelum fitting vectorizer seperti TF-IDF atau tokenizer statistik guna mencegah kebocoran data (data leakage) yang membuat skor evaluasi terlihat terlalu optimistis."
+        }
+      ]
+    }
+  ]
+}

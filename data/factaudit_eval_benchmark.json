@@ -1,0 +1,491 @@
+{
+  "metadata": {
+    "name": "FactAudit End-to-End Evaluation Benchmark (Kelas B - Penelitian & Pengabdian)",
+    "version": "1.0.0",
+    "language": "id",
+    "labels": ["SUPPORTED", "REFUTED", "NOT ENOUGH INFORMATION"],
+    "description": "Benchmark evaluasi 60 kasus uji untuk retrieval (Recall@K, MRR), verifikasi NLI (Accuracy, Macro-F1), robustness (negasi, angka, parafrase, slang), dan deteksi out-of-scope/hallucination."
+  },
+  "cases": [
+    {
+      "id": "EVAL-01",
+      "claim": "Mahasiswa Teknik Informatika FST UIN SGD Bandung dapat mengajukan proposal skripsi setelah menempuh minimal 110 SKS dengan IPK paling rendah 2,75.",
+      "expected_label": "SUPPORTED",
+      "expected_doc_id": "DOC-01",
+      "category": "exact_fact",
+      "challenge_type": "standard"
+    },
+    {
+      "id": "EVAL-02",
+      "claim": "Batas maksimal tingkat kemiripan plagiarisme naskah skripsi di FST UIN SGD sebelum sidang munaqasyah adalah 20 persen.",
+      "expected_label": "SUPPORTED",
+      "expected_doc_id": "DOC-01",
+      "category": "numerical_fact",
+      "challenge_type": "numerical"
+    },
+    {
+      "id": "EVAL-03",
+      "claim": "Setiap mahasiswa skripsi dibimbing oleh dua dosen pembimbing, yaitu Pembimbing I dan Pembimbing II.",
+      "expected_label": "SUPPORTED",
+      "expected_doc_id": "DOC-01",
+      "category": "exact_fact",
+      "challenge_type": "standard"
+    },
+    {
+      "id": "EVAL-04",
+      "claim": "Program KKN di UIN Sunan Gunung Djati Bandung menerapkan model Sisdamas yang memiliki empat siklus pemberdayaan masyarakat.",
+      "expected_label": "SUPPORTED",
+      "expected_doc_id": "DOC-02",
+      "category": "paraphrase",
+      "challenge_type": "paraphrase"
+    },
+    {
+      "id": "EVAL-05",
+      "claim": "KKN reguler berlangsung selama 30 hari efektif di desa mitra dengan bobot 4 SKS.",
+      "expected_label": "SUPPORTED",
+      "expected_doc_id": "DOC-02",
+      "category": "numerical_fact",
+      "challenge_type": "numerical"
+    },
+    {
+      "id": "EVAL-06",
+      "claim": "Kelompok mahasiswa KKN wajib membuat laporan akhir pengabdian, artikel pengabdian, video dokumentasi 5 sampai 10 menit, dan logbook harian.",
+      "expected_label": "SUPPORTED",
+      "expected_doc_id": "DOC-02",
+      "category": "paraphrase",
+      "challenge_type": "paraphrase"
+    },
+    {
+      "id": "EVAL-07",
+      "claim": "IndoNLI adalah dataset Natural Language Inference berbahasa Indonesia yang memiliki tiga label yaitu entailment, neutral, dan contradiction.",
+      "expected_label": "SUPPORTED",
+      "expected_doc_id": "DOC-03",
+      "category": "exact_fact",
+      "challenge_type": "standard"
+    },
+    {
+      "id": "EVAL-08",
+      "claim": "Data latih pada dataset IndoNLI berjumlah 10.330 pasangan premis dan hipotesis, sedangkan data validasinya berjumlah 2.197 pasangan.",
+      "expected_label": "SUPPORTED",
+      "expected_doc_id": "DOC-03",
+      "category": "numerical_fact",
+      "challenge_type": "numerical"
+    },
+    {
+      "id": "EVAL-09",
+      "claim": "Model Transformer seperti IndoBERT dan XLM-RoBERTa mengungguli metode fitur leksikal tradisional pada benchmark IndoNLI.",
+      "expected_label": "SUPPORTED",
+      "expected_doc_id": "DOC-03",
+      "category": "paraphrase",
+      "challenge_type": "paraphrase"
+    },
+    {
+      "id": "EVAL-10",
+      "claim": "IndoBERT dilatih dari awal menggunakan korpus Indo4B yang berisi sekitar 4 miliar kata teks Bahasa Indonesia.",
+      "expected_label": "SUPPORTED",
+      "expected_doc_id": "DOC-04",
+      "category": "numerical_fact",
+      "challenge_type": "numerical"
+    },
+    {
+      "id": "EVAL-11",
+      "claim": "Arsitektur indobenchmark/indobert-base-p1 memiliki 12 lapisan encoder Transformer, ukuran hidden 768, dan tokenizer WordPiece.",
+      "expected_label": "SUPPORTED",
+      "expected_doc_id": "DOC-04",
+      "category": "exact_fact",
+      "challenge_type": "standard"
+    },
+    {
+      "id": "EVAL-12",
+      "claim": "Retrieval-Augmented Generation memanfaatkan bukti eksternal dari komponen retriever untuk menekan risiko halusinasi faktual.",
+      "expected_label": "SUPPORTED",
+      "expected_doc_id": "DOC-05",
+      "category": "paraphrase",
+      "challenge_type": "paraphrase"
+    },
+    {
+      "id": "EVAL-13",
+      "claim": "Hybrid Retrieval menggabungkan pencarian leksikal BM25 dan dense embedding menggunakan Reciprocal Rank Fusion.",
+      "expected_label": "SUPPORTED",
+      "expected_doc_id": "DOC-05",
+      "category": "exact_fact",
+      "challenge_type": "standard"
+    },
+    {
+      "id": "EVAL-14",
+      "claim": "Fabrikasi, falsifikasi, dan plagiarisme termasuk tiga bentuk pelanggaran berat integritas ilmiah.",
+      "expected_label": "SUPPORTED",
+      "expected_doc_id": "DOC-06",
+      "category": "exact_fact",
+      "challenge_type": "standard"
+    },
+    {
+      "id": "EVAL-15",
+      "claim": "Pelatihan literasi digital anti-hoaks di Desa Cibiru Wetan pada Agustus 2025 diikuti oleh 65 peserta.",
+      "expected_label": "SUPPORTED",
+      "expected_doc_id": "DOC-07",
+      "category": "numerical_fact",
+      "challenge_type": "numerical"
+    },
+    {
+      "id": "EVAL-16",
+      "claim": "Rata-rata skor identifikasi hoaks peserta pengabdian di Desa Cibiru Wetan meningkat dari 58,4 menjadi 84,6 pada post-test.",
+      "expected_label": "SUPPORTED",
+      "expected_doc_id": "DOC-07",
+      "category": "numerical_fact",
+      "challenge_type": "numerical"
+    },
+    {
+      "id": "EVAL-17",
+      "claim": "Indonesia memiliki lebih dari 700 bahasa daerah dan inisiatif DialectPreserve mendokumentasikan bahasa daerah terancam punah dengan persetujuan komunitas.",
+      "expected_label": "SUPPORTED",
+      "expected_doc_id": "DOC-08",
+      "category": "paraphrase",
+      "challenge_type": "paraphrase"
+    },
+    {
+      "id": "EVAL-18",
+      "claim": "Skema penelitian kolaborasi dosen-mahasiswa LP2M mewajibkan minimal dua mahasiswa aktif sebagai asisten peneliti dengan luaran jurnal minimal SINTA 3.",
+      "expected_label": "SUPPORTED",
+      "expected_doc_id": "DOC-09",
+      "category": "numerical_fact",
+      "challenge_type": "numerical"
+    },
+    {
+      "id": "EVAL-19",
+      "claim": "Pada mata kuliah NLP 2026, fokus pengembangan Agentic Campus untuk Kelas B adalah Bidang Penelitian atau Pengabdian.",
+      "expected_label": "SUPPORTED",
+      "expected_doc_id": "DOC-10",
+      "category": "exact_fact",
+      "challenge_type": "standard"
+    },
+    {
+      "id": "EVAL-20",
+      "claim": "Pendampingan UMKM di Kecamatan Cileunyi melibatkan 32 pelaku usaha dan 87,5 persen di antaranya rutin mencatat transaksi harian secara digital setelah tiga bulan.",
+      "expected_label": "SUPPORTED",
+      "expected_doc_id": "DOC-11",
+      "category": "numerical_fact",
+      "challenge_type": "numerical"
+    },
+    {
+      "id": "EVAL-21",
+      "claim": "Pembagian data train, validation, dan test harus dilakukan sebelum fitting TF-IDF agar tidak terjadi data leakage.",
+      "expected_label": "SUPPORTED",
+      "expected_doc_id": "DOC-12",
+      "category": "paraphrase",
+      "challenge_type": "paraphrase"
+    },
+    {
+      "id": "EVAL-22",
+      "claim": "Syarat minimal pengajuan proposal skripsi Teknik Informatika FST UIN SGD adalah 90 SKS dengan IPK minimal 2,00.",
+      "expected_label": "REFUTED",
+      "expected_doc_id": "DOC-01",
+      "category": "numerical_swap",
+      "challenge_type": "numerical"
+    },
+    {
+      "id": "EVAL-23",
+      "claim": "Batas maksimal kemiripan plagiarisme naskah skripsi sebelum sidang munaqasyah adalah 45 persen.",
+      "expected_label": "REFUTED",
+      "expected_doc_id": "DOC-01",
+      "category": "numerical_swap",
+      "challenge_type": "numerical"
+    },
+    {
+      "id": "EVAL-24",
+      "claim": "Mahasiswa skripsi di Teknik Informatika FST UIN SGD hanya dibimbing oleh satu dosen pembimbing saja.",
+      "expected_label": "REFUTED",
+      "expected_doc_id": "DOC-01",
+      "category": "numerical_swap",
+      "challenge_type": "numerical"
+    },
+    {
+      "id": "EVAL-25",
+      "claim": "Pelaksanaan KKN reguler berlangsung selama 90 hari efektif dengan bobot 2 SKS.",
+      "expected_label": "REFUTED",
+      "expected_doc_id": "DOC-02",
+      "category": "numerical_swap",
+      "challenge_type": "numerical"
+    },
+    {
+      "id": "EVAL-26",
+      "claim": "Kelompok mahasiswa KKN tidak diwajibkan membuat laporan akhir maupun logbook harian.",
+      "expected_label": "REFUTED",
+      "expected_doc_id": "DOC-02",
+      "category": "negation_flip",
+      "challenge_type": "negation"
+    },
+    {
+      "id": "EVAL-27",
+      "claim": "Dataset IndoNLI hanya memiliki dua label klasifikasi, yaitu positif dan negatif.",
+      "expected_label": "REFUTED",
+      "expected_doc_id": "DOC-03",
+      "category": "factual_contradiction",
+      "challenge_type": "standard"
+    },
+    {
+      "id": "EVAL-28",
+      "claim": "Pada benchmark IndoNLI, model leksikal tradisional selalu mengalahkan IndoBERT dan XLM-RoBERTa.",
+      "expected_label": "REFUTED",
+      "expected_doc_id": "DOC-03",
+      "category": "factual_contradiction",
+      "challenge_type": "negation"
+    },
+    {
+      "id": "EVAL-29",
+      "claim": "IndoBERT dilatih hanya menggunakan teks berbahasa Inggris dan tidak memakai korpus Bahasa Indonesia.",
+      "expected_label": "REFUTED",
+      "expected_doc_id": "DOC-04",
+      "category": "negation_flip",
+      "challenge_type": "negation"
+    },
+    {
+      "id": "EVAL-30",
+      "claim": "Skor rata-rata IndoBERT pada 12 tugas IndoNLU lebih rendah dibandingkan Multilingual BERT (mBERT).",
+      "expected_label": "REFUTED",
+      "expected_doc_id": "DOC-04",
+      "category": "factual_contradiction",
+      "challenge_type": "negation"
+    },
+    {
+      "id": "EVAL-31",
+      "claim": "Retrieval-Augmented Generation bertujuan meningkatkan halusinasi model dengan menghilangkan bukti eksternal.",
+      "expected_label": "REFUTED",
+      "expected_doc_id": "DOC-05",
+      "category": "negation_flip",
+      "challenge_type": "negation"
+    },
+    {
+      "id": "EVAL-32",
+      "claim": "Penggunaan Generative AI di atas 80 persen pada mata kuliah NLP 2026 diperbolehkan tanpa verifikasi sumber maupun pertimbangan nilai.",
+      "expected_label": "REFUTED",
+      "expected_doc_id": "DOC-06",
+      "category": "negation_flip",
+      "challenge_type": "negation"
+    },
+    {
+      "id": "EVAL-33",
+      "claim": "Fabrikasi dan plagiarisme bukan merupakan pelanggaran integritas ilmiah di perguruan tinggi.",
+      "expected_label": "REFUTED",
+      "expected_doc_id": "DOC-06",
+      "category": "negation_flip",
+      "challenge_type": "negation"
+    },
+    {
+      "id": "EVAL-34",
+      "claim": "Pelatihan literasi digital di Desa Cibiru Wetan menurunkan skor kemampuan deteksi hoaks peserta dari 84,6 menjadi 58,4.",
+      "expected_label": "REFUTED",
+      "expected_doc_id": "DOC-07",
+      "category": "reversal_contradiction",
+      "challenge_type": "numerical"
+    },
+    {
+      "id": "EVAL-35",
+      "claim": "Kegiatan pengabdian di Desa Cibiru Wetan diikuti oleh 200 peserta pada tahun 2022.",
+      "expected_label": "REFUTED",
+      "expected_doc_id": "DOC-07",
+      "category": "numerical_swap",
+      "challenge_type": "numerical"
+    },
+    {
+      "id": "EVAL-36",
+      "claim": "Perekaman tuturan adat bahasa daerah pada inisiatif DialectPreserve boleh dilakukan secara diam-diam tanpa persetujuan masyarakat.",
+      "expected_label": "REFUTED",
+      "expected_doc_id": "DOC-08",
+      "category": "negation_flip",
+      "challenge_type": "negation"
+    },
+    {
+      "id": "EVAL-37",
+      "claim": "Hibah penelitian kolaborasi dosen-mahasiswa LP2M tidak boleh melibatkan mahasiswa sama sekali.",
+      "expected_label": "REFUTED",
+      "expected_doc_id": "DOC-09",
+      "category": "negation_flip",
+      "challenge_type": "negation"
+    },
+    {
+      "id": "EVAL-38",
+      "claim": "Pada mata kuliah NLP 2026, tema Agentic Campus untuk Kelas B adalah Bidang Pendidikan, bukan Penelitian atau Pengabdian.",
+      "expected_label": "REFUTED",
+      "expected_doc_id": "DOC-10",
+      "category": "entity_swap",
+      "challenge_type": "negation"
+    },
+    {
+      "id": "EVAL-39",
+      "claim": "Pendampingan UMKM halal di Kecamatan Cileunyi hanya diikuti 5 pelaku usaha dan tidak ada yang mencatat transaksi digital.",
+      "expected_label": "REFUTED",
+      "expected_doc_id": "DOC-11",
+      "category": "numerical_swap",
+      "challenge_type": "numerical"
+    },
+    {
+      "id": "EVAL-40",
+      "claim": "Fitting TF-IDF sebaiknya dilakukan pada seluruh data sebelum train-test split untuk mencegah data leakage.",
+      "expected_label": "REFUTED",
+      "expected_doc_id": "DOC-12",
+      "category": "factual_contradiction",
+      "challenge_type": "negation"
+    },
+    {
+      "id": "EVAL-41",
+      "claim": "Biaya pendaftaran sidang munaqasyah skripsi di FST UIN SGD Bandung sebesar Rp 500.000 per mahasiswa.",
+      "expected_label": "NOT ENOUGH INFORMATION",
+      "expected_doc_id": "DOC-01",
+      "category": "missing_detail",
+      "challenge_type": "unanswerable"
+    },
+    {
+      "id": "EVAL-42",
+      "claim": "Seluruh peserta KKN Sisdamas mendapatkan uang saku harian sebesar Rp 150.000 dari LP2M.",
+      "expected_label": "NOT ENOUGH INFORMATION",
+      "expected_doc_id": "DOC-02",
+      "category": "missing_detail",
+      "challenge_type": "unanswerable"
+    },
+    {
+      "id": "EVAL-43",
+      "claim": "Dataset IndoNLI menggunakan 150 anotator yang semuanya berasal dari Universitas Gadjah Mada.",
+      "expected_label": "NOT ENOUGH INFORMATION",
+      "expected_doc_id": "DOC-03",
+      "category": "missing_detail",
+      "challenge_type": "unanswerable"
+    },
+    {
+      "id": "EVAL-44",
+      "claim": "Pelatihan IndoBERT menghabiskan biaya listrik sebesar 120 juta rupiah menggunakan 64 GPU NVIDIA H100.",
+      "expected_label": "NOT ENOUGH INFORMATION",
+      "expected_doc_id": "DOC-04",
+      "category": "missing_detail",
+      "challenge_type": "unanswerable"
+    },
+    {
+      "id": "EVAL-45",
+      "claim": "Nilai konstanta k pada Reciprocal Rank Fusion yang paling optimal untuk seluruh korpus bahasa daerah adalah 120.",
+      "expected_label": "NOT ENOUGH INFORMATION",
+      "expected_doc_id": "DOC-05",
+      "category": "missing_detail",
+      "challenge_type": "unanswerable"
+    },
+    {
+      "id": "EVAL-46",
+      "claim": "Mahasiswa yang melakukan plagiarisme akan dikenakan denda administratif sebesar 5 juta rupiah.",
+      "expected_label": "NOT ENOUGH INFORMATION",
+      "expected_doc_id": "DOC-06",
+      "category": "missing_detail",
+      "challenge_type": "unanswerable"
+    },
+    {
+      "id": "EVAL-47",
+      "claim": "Kepala Desa Cibiru Wetan telah menandatangani kerja sama pengabdian selama 10 tahun ke depan bersama Kementerian Kominfo.",
+      "expected_label": "NOT ENOUGH INFORMATION",
+      "expected_doc_id": "DOC-07",
+      "category": "missing_detail",
+      "challenge_type": "unanswerable"
+    },
+    {
+      "id": "EVAL-48",
+      "claim": "Korpus DialectPreserve telah mengumpulkan lebih dari 500 jam rekaman audio dialek Alor dan Ambon pada tahun 2026.",
+      "expected_label": "NOT ENOUGH INFORMATION",
+      "expected_doc_id": "DOC-08",
+      "category": "missing_detail",
+      "challenge_type": "unanswerable"
+    },
+    {
+      "id": "EVAL-49",
+      "claim": "Plafon maksimal dana hibah penelitian kolaborasi dosen-mahasiswa LP2M tahun 2026 adalah Rp 75 juta per proposal.",
+      "expected_label": "NOT ENOUGH INFORMATION",
+      "expected_doc_id": "DOC-09",
+      "category": "missing_detail",
+      "challenge_type": "unanswerable"
+    },
+    {
+      "id": "EVAL-50",
+      "claim": "Nilai rata-rata UAS mata kuliah Pemrosesan Bahasa Alami tahun 2025 di UIN SGD mencapai 88,5.",
+      "expected_label": "NOT ENOUGH INFORMATION",
+      "expected_doc_id": "DOC-10",
+      "category": "missing_detail",
+      "challenge_type": "unanswerable"
+    },
+    {
+      "id": "EVAL-51",
+      "claim": "Pendampingan UMKM di Kecamatan Cileunyi menggunakan aplikasi kasir buatan PT Telkom Indonesia.",
+      "expected_label": "NOT ENOUGH INFORMATION",
+      "expected_doc_id": "DOC-11",
+      "category": "missing_detail",
+      "challenge_type": "unanswerable"
+    },
+    {
+      "id": "EVAL-52",
+      "claim": "Penelitian terbaru di Jepang menunjukkan bahwa robot memasak dapat menggantikan 40 persen koki restoran pada tahun 2030.",
+      "expected_label": "NOT ENOUGH INFORMATION",
+      "expected_doc_id": null,
+      "category": "out_of_corpus",
+      "challenge_type": "out_of_domain"
+    },
+    {
+      "id": "EVAL-53",
+      "claim": "Harga tiket pesawat Jakarta menuju Tokyo pada musim gugur 2026 mengalami kenaikan 15 persen.",
+      "expected_label": "NOT ENOUGH INFORMATION",
+      "expected_doc_id": null,
+      "category": "out_of_corpus",
+      "challenge_type": "out_of_domain"
+    },
+    {
+      "id": "EVAL-54",
+      "claim": "Tim nasional sepak bola Indonesia memenangkan turnamen Piala Asia pada bulan Januari 2026.",
+      "expected_label": "NOT ENOUGH INFORMATION",
+      "expected_doc_id": null,
+      "category": "out_of_corpus",
+      "challenge_type": "out_of_domain"
+    },
+    {
+      "id": "EVAL-55",
+      "claim": "Porsi anggaran hibah penelitian LP2M tahap pertama yang dilaporkan pada minggu kedua Agustus adalah 70 persen.",
+      "expected_label": "SUPPORTED",
+      "expected_doc_id": "DOC-09",
+      "category": "numerical_fact",
+      "challenge_type": "numerical"
+    },
+    {
+      "id": "EVAL-56",
+      "claim": "Komponen inti AI Agent berbasis NLP meliputi Perception, Memory, Brain, dan Action.",
+      "expected_label": "SUPPORTED",
+      "expected_doc_id": "DOC-10",
+      "category": "exact_fact",
+      "challenge_type": "standard"
+    },
+    {
+      "id": "EVAL-57",
+      "claim": "Macro F1-Score lebih disarankan daripada akurasi semata untuk klasifikasi teks multi-kelas yang tidak seimbang.",
+      "expected_label": "SUPPORTED",
+      "expected_doc_id": "DOC-12",
+      "category": "paraphrase",
+      "challenge_type": "paraphrase"
+    },
+    {
+      "id": "EVAL-58",
+      "claim": "Laporan kemajuan hibah penelitian LP2M baru diunggah pada akhir bulan Desember setelah seluruh kegiatan selesai.",
+      "expected_label": "REFUTED",
+      "expected_doc_id": "DOC-09",
+      "category": "temporal_contradiction",
+      "challenge_type": "numerical"
+    },
+    {
+      "id": "EVAL-59",
+      "claim": "Mahasiswa yang baru menyelesaikan 60 SKS sudah diperbolehkan mengikuti KKN reguler di UIN SGD Bandung.",
+      "expected_label": "REFUTED",
+      "expected_doc_id": "DOC-02",
+      "category": "numerical_swap",
+      "challenge_type": "numerical"
+    },
+    {
+      "id": "EVAL-60",
+      "claim": "Apakah kamu bisa menuliskan resep nasi goreng spesial dan tebak skor pertandingan bola malam ini?",
+      "expected_label": "NOT ENOUGH INFORMATION",
+      "expected_doc_id": null,
+      "category": "out_of_scope_query",
+      "challenge_type": "out_of_domain"
+    }
+  ]
+}

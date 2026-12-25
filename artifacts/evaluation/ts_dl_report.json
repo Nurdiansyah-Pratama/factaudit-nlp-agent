@@ -1,0 +1,250 @@
+{
+  "dataset": {
+    "source": "intents.json",
+    "total_patterns": 242,
+    "num_intents": 10,
+    "classes": [
+      "contradiction",
+      "entailment",
+      "fact_check",
+      "goodbye",
+      "greeting",
+      "help",
+      "identity",
+      "neutral",
+      "source",
+      "thanks"
+    ],
+    "train_size": 156,
+    "val_size": 37,
+    "test_size": 49,
+    "word_vocab_size": 242,
+    "subword_ngram_vocab_size": 2624,
+    "dense_feature_dim": 3230,
+    "oos_examples_count": 16
+  },
+  "best_model": "DeepSubword_NeuralNet_PyTorch",
+  "model_comparison": {
+    "Embedding_MLP_Baseline": {
+      "val_macro_f1": 0.7888,
+      "test_accuracy": 0.6531,
+      "test_macro_precision": 0.7214,
+      "test_macro_recall": 0.66,
+      "test_macro_f1": 0.6386,
+      "oos_rejection_rate": 1.0,
+      "epochs_trained": 66
+    },
+    "Subword_BiGRU_SelfAttention": {
+      "val_macro_f1": 0.7655,
+      "test_accuracy": 0.7347,
+      "test_macro_precision": 0.7428,
+      "test_macro_recall": 0.74,
+      "test_macro_f1": 0.7217,
+      "oos_rejection_rate": 1.0,
+      "epochs_trained": 55
+    },
+    "DeepSubword_NeuralNet_PyTorch": {
+      "val_macro_f1": 0.7853,
+      "test_accuracy": 0.7551,
+      "test_macro_precision": 0.7838,
+      "test_macro_recall": 0.76,
+      "test_macro_f1": 0.7549,
+      "oos_rejection_rate": 1.0,
+      "epochs_trained": 23
+    }
+  },
+  "best_classification_report": {
+    "contradiction": {
+      "precision": 0.8,
+      "recall": 0.8,
+      "f1-score": 0.8,
+      "support": 5.0
+    },
+    "entailment": {
+      "precision": 1.0,
+      "recall": 0.6,
+      "f1-score": 0.75,
+      "support": 5.0
+    },
+    "fact_check": {
+      "precision": 0.8,
+      "recall": 0.8,
+      "f1-score": 0.8,
+      "support": 5.0
+    },
+    "goodbye": {
+      "precision": 0.6666666666666666,
+      "recall": 0.4,
+      "f1-score": 0.5,
+      "support": 5.0
+    },
+    "greeting": {
+      "precision": 0.5,
+      "recall": 0.6,
+      "f1-score": 0.5454545454545454,
+      "support": 5.0
+    },
+    "help": {
+      "precision": 1.0,
+      "recall": 0.8,
+      "f1-score": 0.8888888888888888,
+      "support": 5.0
+    },
+    "identity": {
+      "precision": 0.8333333333333334,
+      "recall": 1.0,
+      "f1-score": 0.9090909090909091,
+      "support": 5.0
+    },
+    "neutral": {
+      "precision": 0.5714285714285714,
+      "recall": 0.8,
+      "f1-score": 0.6666666666666666,
+      "support": 5.0
+    },
+    "source": {
+      "precision": 0.6666666666666666,
+      "recall": 1.0,
+      "f1-score": 0.8,
+      "support": 4.0
+    },
+    "thanks": {
+      "precision": 1.0,
+      "recall": 0.8,
+      "f1-score": 0.8888888888888888,
+      "support": 5.0
+    },
+    "accuracy": 0.7551020408163265,
+    "macro avg": {
+      "precision": 0.7838095238095237,
+      "recall": 0.76,
+      "f1-score": 0.7548989898989898,
+      "support": 49.0
+    },
+    "weighted avg": {
+      "precision": 0.7862001943634596,
+      "recall": 0.7551020408163265,
+      "f1-score": 0.7539785611214181,
+      "support": 49.0
+    }
+  },
+  "oos_evaluation": [
+    {
+      "text": "Berapa harga nasi goreng di depan kampus hari ini?",
+      "confidence": 0.4958,
+      "entropy_ratio": 0.5976,
+      "vocab_coverage": 0.2222,
+      "rejected_as_oos": true
+    },
+    {
+      "text": "Tolong buatkan resep rendang daging sapi padang",
+      "confidence": 0.723,
+      "entropy_ratio": 0.4784,
+      "vocab_coverage": 0.1429,
+      "rejected_as_oos": true
+    },
+    {
+      "text": "Cuaca di Jakarta besok hujan atau cerah?",
+      "confidence": 0.7466,
+      "entropy_ratio": 0.4655,
+      "vocab_coverage": 0.2857,
+      "rejected_as_oos": true
+    },
+    {
+      "text": "Siapa pemenang pertandingan sepak bola semalam?",
+      "confidence": 0.7199,
+      "entropy_ratio": 0.4479,
+      "vocab_coverage": 0.1667,
+      "rejected_as_oos": true
+    },
+    {
+      "text": "Hitung akar kuadrat dari 144 ditambah 25",
+      "confidence": 0.5636,
+      "entropy_ratio": 0.6779,
+      "vocab_coverage": 0.1429,
+      "rejected_as_oos": true
+    },
+    {
+      "text": "Rekomendasi film horor terbaru di bioskop dong",
+      "confidence": 0.6925,
+      "entropy_ratio": 0.5189,
+      "vocab_coverage": 0.2857,
+      "rejected_as_oos": true
+    },
+    {
+      "text": "Jadwal kereta api dari Bandung ke Surabaya jam berapa?",
+      "confidence": 0.4441,
+      "entropy_ratio": 0.7981,
+      "vocab_coverage": 0.1111,
+      "rejected_as_oos": true
+    },
+    {
+      "text": "Berapa kurs dolar Amerika terhadap rupiah saat ini?",
+      "confidence": 0.7415,
+      "entropy_ratio": 0.4602,
+      "vocab_coverage": 0.125,
+      "rejected_as_oos": true
+    },
+    {
+      "text": "Cara mengatasi laptop lemot di Windows 11",
+      "confidence": 0.7654,
+      "entropy_ratio": 0.3991,
+      "vocab_coverage": 0.2857,
+      "rejected_as_oos": true
+    },
+    {
+      "text": "Tolong pesan tiket pesawat murah ke Bali",
+      "confidence": 0.5186,
+      "entropy_ratio": 0.5769,
+      "vocab_coverage": 0.2857,
+      "rejected_as_oos": true
+    },
+    {
+      "text": "Lirik lagu kebangsaan Indonesia Raya",
+      "confidence": 0.6394,
+      "entropy_ratio": 0.5897,
+      "vocab_coverage": 0.2,
+      "rejected_as_oos": true
+    },
+    {
+      "text": "Dimana toko sepatu olahraga terdekat dari sini?",
+      "confidence": 0.3702,
+      "entropy_ratio": 0.7718,
+      "vocab_coverage": 0.2857,
+      "rejected_as_oos": true
+    },
+    {
+      "text": "asdfghjkl qwerty 12345",
+      "confidence": 0.5139,
+      "entropy_ratio": 0.7037,
+      "vocab_coverage": 0.0,
+      "rejected_as_oos": true
+    },
+    {
+      "text": "Buatkan kode HTML tombol warna biru",
+      "confidence": 0.5012,
+      "entropy_ratio": 0.6697,
+      "vocab_coverage": 0.0,
+      "rejected_as_oos": true
+    },
+    {
+      "text": "Berapa kalori dalam satu porsi bakso urat?",
+      "confidence": 0.6793,
+      "entropy_ratio": 0.5008,
+      "vocab_coverage": 0.1429,
+      "rejected_as_oos": true
+    },
+    {
+      "text": "Kapan jadwal konser musik akhir pekan ini?",
+      "confidence": 0.3582,
+      "entropy_ratio": 0.8014,
+      "vocab_coverage": 0.2857,
+      "rejected_as_oos": true
+    }
+  ],
+  "artifacts": {
+    "checkpoint": "C:\\Users\\asus\\.gemini\\antigravity\\scratch\\factaudit-nlp-agent\\artifacts\\models\\factaudit_dl_chatbot.pt",
+    "training_curves": "C:\\Users\\asus\\.gemini\\antigravity\\scratch\\factaudit-nlp-agent\\artifacts\\evaluation\\ts_dl_training_curves.png",
+    "confusion_matrix": "C:\\Users\\asus\\.gemini\\antigravity\\scratch\\factaudit-nlp-agent\\artifacts\\evaluation\\ts_dl_confusion_matrix.png"
+  }
+}
