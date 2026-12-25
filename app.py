@@ -27,16 +27,104 @@ st.set_page_config(
     initial_sidebar_state="expanded",
 )
 
-# Subtle clean styling
+# Sleek styling & smooth entrance animations
 st.markdown(
     """
     <style>
-    .verdict-supported {background:#ecfdf5; border-left:5px solid #10b981; padding:12px 16px; border-radius:6px; margin-bottom:10px;}
-    .verdict-refuted {background:#fef2f2; border-left:5px solid #ef4444; padding:12px 16px; border-radius:6px; margin-bottom:10px;}
-    .verdict-nei {background:#fffbeb; border-left:5px solid #f59e0b; padding:12px 16px; border-radius:6px; margin-bottom:10px;}
-    .citation-box {background:#f8fafc; border:1px solid #e2e8f0; padding:10px 14px; border-radius:6px; font-size:0.9rem;}
-    .token-pill {display:inline-block; background:#e0f2fe; color:#0369a1; padding:2px 8px; margin:2px; border-radius:12px; font-family:monospace; font-size:0.85rem;}
-    .token-subword {display:inline-block; background:#fef3c7; color:#92400e; padding:2px 8px; margin:2px; border-radius:12px; font-family:monospace; font-size:0.85rem;}
+    @keyframes fadeSlideUp {
+        0% { opacity: 0; transform: translateY(18px); }
+        100% { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeSlideDown {
+        0% { opacity: 0; transform: translateY(-14px); }
+        100% { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes scaleIn {
+        0% { opacity: 0; transform: scale(0.96); }
+        100% { opacity: 1; transform: scale(1); }
+    }
+    @keyframes shimmerGlow {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+    .hero-banner {
+        background: linear-gradient(125deg, #0f172a 0%, #1e3a8a 52%, #0f766e 100%);
+        background-size: 200% 200%;
+        animation: fadeSlideDown 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards, shimmerGlow 9s ease infinite;
+        color: #ffffff;
+        padding: 20px 26px;
+        border-radius: 14px;
+        margin-bottom: 18px;
+        box-shadow: 0 10px 28px rgba(15, 23, 42, 0.16);
+        border: 1px solid rgba(255, 255, 255, 0.10);
+    }
+    .hero-badge {
+        display: inline-block;
+        background: rgba(16, 185, 129, 0.20);
+        color: #6ee7b7;
+        border: 1px solid rgba(110, 231, 183, 0.45);
+        padding: 3px 11px;
+        border-radius: 999px;
+        font-size: 0.76rem;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        margin-bottom: 8px;
+    }
+    .hero-title {
+        font-size: 1.75rem;
+        font-weight: 800;
+        margin: 0 0 4px 0;
+        letter-spacing: -0.02em;
+    }
+    .hero-sub {
+        font-size: 0.94rem;
+        color: #cbd5e1;
+        margin: 0;
+    }
+    [data-testid="stMetric"] {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 10px;
+        padding: 12px 14px;
+        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+        animation: scaleIn 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    [data-testid="stMetric"]:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+    }
+    [data-testid="stTabs"] [data-baseweb="tab-panel"] {
+        animation: fadeSlideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    .verdict-supported {
+        background:#ecfdf5; border-left:5px solid #10b981; padding:14px 16px; border-radius:8px; margin-bottom:10px;
+        box-shadow: 0 3px 10px rgba(16, 185, 129, 0.08);
+        animation: fadeSlideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    .verdict-refuted {
+        background:#fef2f2; border-left:5px solid #ef4444; padding:14px 16px; border-radius:8px; margin-bottom:10px;
+        box-shadow: 0 3px 10px rgba(239, 68, 68, 0.08);
+        animation: fadeSlideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    .verdict-nei {
+        background:#fffbeb; border-left:5px solid #f59e0b; padding:14px 16px; border-radius:8px; margin-bottom:10px;
+        box-shadow: 0 3px 10px rgba(245, 158, 11, 0.08);
+        animation: fadeSlideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    .citation-box {
+        background:#f8fafc; border:1px solid #e2e8f0; padding:10px 14px; border-radius:8px; font-size:0.9rem; margin-bottom:6px;
+        animation: fadeSlideUp 0.45s ease both;
+    }
+    .token-pill {
+        display:inline-block; background:#e0f2fe; color:#0369a1; padding:3px 9px; margin:3px; border-radius:12px;
+        font-family:monospace; font-size:0.85rem; animation: scaleIn 0.35s ease both;
+    }
+    .token-subword {
+        display:inline-block; background:#fef3c7; color:#92400e; padding:3px 9px; margin:3px; border-radius:12px;
+        font-family:monospace; font-size:0.85rem; animation: scaleIn 0.35s ease both;
+    }
     </style>
     """,
     unsafe_allow_html=True,
@@ -77,7 +165,7 @@ def render_verdict_card(res, idx: int) -> None:
     icon = {"SUPPORTED": "✅", "REFUTED": "❌"}.get(res.verdict, "⚠️")
     st.markdown(
         f"""
-        <div class="{cls}">
+        <div class="{cls}" style="animation-delay: {min(idx * 0.12, 0.5):.2f}s;">
             <strong>Klaim #{idx} — {icon} {res.verdict}</strong> (Keyakinan: <code>{res.confidence:.1%}</code> · Latensi: <code>{res.latency_ms:.0f} ms</code>)<br/>
             <span>{res.claim}</span><br/>
             <small><strong>Alasan:</strong> {res.rationale}</small><br/>
@@ -138,6 +226,18 @@ with st.sidebar:
         "⚠️ **Responsible AI Notice:** FactAudit membantu verifikasi awal berbasis korpus rujukan, "
         "bukan pengganti penilaian akademik/editor manusia."
     )
+
+# ================= ANIMATED HERO BANNER =================
+st.markdown(
+    """
+    <div class="hero-banner">
+        <div class="hero-badge">UAS PEMROSESAN BAHASA ALAMI 2026 • AGENTIC CAMPUS KELAS B</div>
+        <div class="hero-title">🔍 FactAudit Agent</div>
+        <div class="hero-sub">Autonomous Hybrid RAG &amp; Pre-Trained IndoNLI Claim Verification Agent untuk Bidang Penelitian dan Pengabdian — Nurdiansyah Pratama</div>
+    </div>
+    """,
+    unsafe_allow_html=True,
+)
 
 # ================= MAIN TABS =================
 tab_audit, tab_upload, tab_wp, tab_chat, tab_eval = st.tabs(
